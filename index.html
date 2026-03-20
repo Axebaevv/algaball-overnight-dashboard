@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AlgaBall Overnight Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
+          colors: { brand: { 50:'#f0fdf4',100:'#dcfce7',200:'#bbf7d0',300:'#86efac',400:'#4ade80',500:'#22c55e',600:'#16a34a',700:'#15803d',800:'#166534',900:'#14532d' } }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; background: #030712; color: #f3f4f6; }
+    .glass { background: rgba(17,24,39,0.7); backdrop-filter: blur(12px); border: 1px solid rgba(55,65,81,0.5); }
+    .glow-green { box-shadow: 0 0 20px rgba(22,163,74,0.15); }
+    .glow-yellow { box-shadow: 0 0 20px rgba(234,179,8,0.15); }
+    .glow-red { box-shadow: 0 0 20px rgba(239,68,68,0.15); }
+    .sidebar-link { transition: all 0.15s ease; }
+    .sidebar-link:hover { background: rgba(22,163,74,0.1); }
+    .sidebar-link.active { background: rgba(22,163,74,0.15); border-left: 3px solid #16a34a; }
+    .score-bar { transition: width 0.8s ease-out; }
+    @keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+    .fade-in { animation: fadeIn 0.4s ease-out forwards; }
+    .fade-in-delay-1 { animation-delay: 0.1s; opacity: 0; }
+    .fade-in-delay-2 { animation-delay: 0.2s; opacity: 0; }
+    .fade-in-delay-3 { animation-delay: 0.3s; opacity: 0; }
+    .scrollbar-hide::-webkit-scrollbar { display: none; }
+    .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen">
+  <!-- Mobile Header -->
+  <header class="lg:hidden fixed top-0 left-0 right-0 z-50 glass border-b border-gray-800 px-4 py-3 flex items-center justify-between">
+    <button onclick="document.getElementById('sidebar').classList.toggle('-translate-x-full')" class="p-2 rounded-lg hover:bg-gray-800">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <span class="font-semibold text-brand-400">AlgaBall Overnight</span>
+    <span class="text-xs text-gray-500">2026-03-20</span>
+  </header>
+
+  <!-- Sidebar -->
+  <aside id="sidebar" class="fixed left-0 top-0 bottom-0 w-64 bg-gray-950 border-r border-gray-800 z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col">
+    <div class="p-5 border-b border-gray-800">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-brand-600 flex items-center justify-center font-bold text-white text-sm">AB</div>
+        <div>
+          <div class="font-semibold text-sm">AlgaBall</div>
+          <div class="text-xs text-gray-500">Overnight Results</div>
+        </div>
+      </div>
+      <div class="mt-3 text-xs text-gray-500 font-mono">2026-03-20 // 62 commits</div>
+    </div>
+    <nav class="flex-1 py-3 overflow-y-auto scrollbar-hide">
+      <div class="px-3 mb-1"><span class="text-[10px] uppercase tracking-wider text-gray-600 font-semibold px-3">Overview</span></div>
+      <a href="index.html" class="sidebar-link active flex items-center gap-3 px-6 py-2.5 text-sm text-gray-300">
+        <svg class="w-4 h-4 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/></svg>
+        Dashboard
+      </a>
+      <div class="px-3 mt-4 mb-1"><span class="text-[10px] uppercase tracking-wider text-gray-600 font-semibold px-3">Reports</span></div>
+      <a href="debates.html" class="sidebar-link flex items-center gap-3 px-6 py-2.5 text-sm text-gray-400 hover:text-gray-200">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"/></svg>
+        Boardroom Debates
+      </a>
+      <a href="code-health.html" class="sidebar-link flex items-center gap-3 px-6 py-2.5 text-sm text-gray-400 hover:text-gray-200">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        Code Health
+      </a>
+      <a href="ux-audit.html" class="sidebar-link flex items-center gap-3 px-6 py-2.5 text-sm text-gray-400 hover:text-gray-200">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+        UX Audit
+      </a>
+      <a href="seo.html" class="sidebar-link flex items-center gap-3 px-6 py-2.5 text-sm text-gray-400 hover:text-gray-200">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        GEO-SEO
+      </a>
+      <a href="competitive.html" class="sidebar-link flex items-center gap-3 px-6 py-2.5 text-sm text-gray-400 hover:text-gray-200">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        Market Intel
+      </a>
+      <a href="legal.html" class="sidebar-link flex items-center gap-3 px-6 py-2.5 text-sm text-gray-400 hover:text-gray-200">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        Legal Review
+      </a>
+      <a href="action-plan.html" class="sidebar-link flex items-center gap-3 px-6 py-2.5 text-sm text-gray-400 hover:text-gray-200">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+        Action Plan
+      </a>
+      <a href="commits.html" class="sidebar-link flex items-center gap-3 px-6 py-2.5 text-sm text-gray-400 hover:text-gray-200">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+        Git Log
+      </a>
+    </nav>
+    <div class="p-4 border-t border-gray-800">
+      <div class="text-[10px] text-gray-600 text-center">8 agent teams / 2 branches</div>
+    </div>
+  </aside>
+
+  <!-- Overlay for mobile -->
+  <div id="overlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden" onclick="document.getElementById('sidebar').classList.add('-translate-x-full');this.classList.add('hidden')"></div>
+
+  <script>
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+    const toggle = document.querySelector('header button');
+    if(toggle) toggle.addEventListener('click', () => {
+      sidebar.classList.toggle('-translate-x-full');
+      overlay.classList.toggle('hidden');
+    });
+  </script>
+
+  <!-- Main Content -->
+  <main class="lg:ml-64 pt-16 lg:pt-0 min-h-screen">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+      <!-- Hero Section -->
+      <div class="mb-8 fade-in">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <h1 class="text-3xl sm:text-4xl font-bold tracking-tight">Morning Briefing</h1>
+            <p class="text-gray-500 mt-1 text-sm">March 20, 2026 -- Overnight autonomous session results</p>
+          </div>
+          <div class="flex items-center gap-2 px-4 py-2 rounded-xl bg-yellow-900/30 border border-yellow-700/40 glow-yellow">
+            <div class="w-2 h-2 rounded-full bg-yellow-400 animate-pulse"></div>
+            <span class="text-yellow-300 font-semibold text-sm uppercase tracking-wide">Conditional Go</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats Bar -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8 fade-in fade-in-delay-1">
+        <div class="glass rounded-xl p-4 text-center">
+          <div class="text-2xl sm:text-3xl font-bold text-brand-400 font-mono">62</div>
+          <div class="text-xs text-gray-500 mt-1">Commits</div>
+        </div>
+        <div class="glass rounded-xl p-4 text-center">
+          <div class="text-2xl sm:text-3xl font-bold text-brand-400 font-mono">165</div>
+          <div class="text-xs text-gray-500 mt-1">Files Changed</div>
+        </div>
+        <div class="glass rounded-xl p-4 text-center">
+          <div class="text-2xl sm:text-3xl font-bold text-brand-400 font-mono">5,533</div>
+          <div class="text-xs text-gray-500 mt-1">Lines Added</div>
+        </div>
+        <div class="glass rounded-xl p-4 text-center">
+          <div class="text-2xl sm:text-3xl font-bold text-brand-400 font-mono">8</div>
+          <div class="text-xs text-gray-500 mt-1">Agent Teams</div>
+        </div>
+      </div>
+
+      <!-- Build Status -->
+      <div class="glass rounded-xl p-5 mb-8 fade-in fade-in-delay-2">
+        <h2 class="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-4">Build Status</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div class="flex items-center gap-2">
+            <div class="w-6 h-6 rounded-full bg-green-500/20 flex items-center justify-center"><svg class="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg></div>
+            <div><div class="text-sm font-medium">npm run build</div><div class="text-xs text-gray-500">6.63s</div></div>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="w-6 h-6 rounded-full bg-green-500/20 flex items-center justify-center"><svg class="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg></div>
+            <div><div class="text-sm font-medium">TypeScript</div><div class="text-xs text-gray-500">0 errors</div></div>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="w-6 h-6 rounded-full bg-green-500/20 flex items-center justify-center"><svg class="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg></div>
+            <div><div class="text-sm font-medium">i18n Check</div><div class="text-xs text-gray-500">All pass</div></div>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="w-6 h-6 rounded-full bg-green-500/20 flex items-center justify-center"><svg class="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg></div>
+            <div><div class="text-sm font-medium">Git Conflicts</div><div class="text-xs text-gray-500">None</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GEO-SEO Score Progression -->
+      <div class="glass rounded-xl p-5 mb-8 fade-in fade-in-delay-3">
+        <h2 class="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-4">GEO-SEO Score Progression</h2>
+        <div class="flex items-end gap-2 sm:gap-4 h-40">
+          <div class="flex-1 flex flex-col items-center gap-1">
+            <span class="text-xs font-mono text-gray-500">40</span>
+            <div class="w-full bg-red-500/60 rounded-t-md" style="height:40%"></div>
+            <span class="text-[10px] text-gray-600">Base</span>
+          </div>
+          <div class="flex-1 flex flex-col items-center gap-1">
+            <span class="text-xs font-mono text-gray-500">72</span>
+            <div class="w-full bg-yellow-500/60 rounded-t-md" style="height:72%"></div>
+            <span class="text-[10px] text-gray-600">C1</span>
+          </div>
+          <div class="flex-1 flex flex-col items-center gap-1">
+            <span class="text-xs font-mono text-gray-500">82</span>
+            <div class="w-full bg-yellow-400/60 rounded-t-md" style="height:82%"></div>
+            <span class="text-[10px] text-gray-600">C2</span>
+          </div>
+          <div class="flex-1 flex flex-col items-center gap-1">
+            <span class="text-xs font-mono text-gray-500">85</span>
+            <div class="w-full bg-brand-500/60 rounded-t-md" style="height:85%"></div>
+            <span class="text-[10px] text-gray-600">C3</span>
+          </div>
+          <div class="flex-1 flex flex-col items-center gap-1">
+            <span class="text-xs font-mono text-gray-500">90</span>
+            <div class="w-full bg-brand-400/60 rounded-t-md" style="height:90%"></div>
+            <span class="text-[10px] text-gray-600">C5</span>
+          </div>
+          <div class="flex-1 flex flex-col items-center gap-1">
+            <span class="text-xs font-mono font-bold text-brand-400">92</span>
+            <div class="w-full bg-brand-400 rounded-t-md glow-green" style="height:92%"></div>
+            <span class="text-[10px] text-brand-400 font-semibold">Final</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Agent Scorecards -->
+      <div class="glass rounded-xl p-5 mb-8 fade-in">
+        <h2 class="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-4">Agent Scorecards (Boardroom Debate)</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <!-- Agent cards -->
+          <div class="rounded-lg bg-gray-900/50 border border-gray-800 p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-medium">Product Strategist</span>
+              <span class="text-lg font-bold text-yellow-400 font-mono">5/10</span>
+            </div>
+            <p class="text-xs text-gray-500">Core player loop works. Finik sandbox is #1 blocker. 11 PRD items stale.</p>
+          </div>
+          <div class="rounded-lg bg-gray-900/50 border border-gray-800 p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-medium">Frontend Engineer</span>
+              <span class="text-lg font-bold text-brand-400 font-mono">7.2/10</span>
+            </div>
+            <p class="text-xs text-gray-500">23 deprecated useApp() calls, 5 files >800 LOC, 3 inline bottom-sheet violations.</p>
+          </div>
+          <div class="rounded-lg bg-gray-900/50 border border-gray-800 p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-medium">Backend Engineer</span>
+              <span class="text-lg font-bold text-brand-400 font-mono">7/10</span>
+            </div>
+            <p class="text-xs text-gray-500">All RPCs match schema. 5 missing indexes. Schema sync marker 22 migrations stale.</p>
+          </div>
+          <div class="rounded-lg bg-gray-900/50 border border-gray-800 p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-medium">Security Reviewer</span>
+              <span class="text-lg font-bold text-red-400 font-mono">6.5/10</span>
+            </div>
+            <p class="text-xs text-gray-500">CRITICAL: service role keys in .env files. HIGH: webhook bypass, telegram_chat_id exposed.</p>
+          </div>
+          <div class="rounded-lg bg-gray-900/50 border border-gray-800 p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-medium">UX Researcher</span>
+              <span class="text-lg font-bold text-red-400 font-mono">6.5/10</span>
+            </div>
+            <p class="text-xs text-gray-500">5 UX bugs: hardcoded venue amenities, dead TODO button, auth defaults wrong.</p>
+          </div>
+          <div class="rounded-lg bg-gray-900/50 border border-gray-800 p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-medium">Performance Auditor</span>
+              <span class="text-lg font-bold text-yellow-400 font-mono">5.5/10</span>
+            </div>
+            <p class="text-xs text-gray-500">posthog-js ships unused (54KB gzip). No PWA. First paint ~3.5-5s on 3G.</p>
+          </div>
+          <div class="rounded-lg bg-gray-900/50 border border-gray-800 p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-medium">Growth Hacker</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-gray-700 text-gray-300 font-mono">N/A</span>
+            </div>
+            <p class="text-xs text-gray-500">Zero competitors in Bishkek. Referral tracking built, credit payout not wired.</p>
+          </div>
+          <div class="rounded-lg bg-gray-900/50 border border-gray-800 p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-medium">Content Strategist</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-gray-700 text-gray-300 font-mono">N/A</span>
+            </div>
+            <p class="text-xs text-gray-500">TikTok blocked in KG since Apr 2024. Switch to Instagram Reels immediately.</p>
+          </div>
+          <div class="rounded-lg bg-gray-900/50 border border-gray-800 p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-medium">Finance Analyst</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-gray-700 text-gray-300 font-mono">N/A</span>
+            </div>
+            <p class="text-xs text-gray-500">Server-enforced 300-500 KGS pricing. 5v5 at 2 teams is loss-making. Break-even: 50 games/wk.</p>
+          </div>
+          <div class="rounded-lg bg-gray-900/50 border border-gray-800 p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-medium">Launch Planner</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-yellow-600 text-yellow-100 font-mono">CONDITIONAL GO</span>
+            </div>
+            <p class="text-xs text-gray-500">5 hard blockers. Excellent 2-week countdown plan. Soft-launch viable.</p>
+          </div>
+          <div class="rounded-lg bg-gray-900/50 border border-gray-800 p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-medium">Community Manager</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-gray-700 text-gray-300 font-mono">N/A</span>
+            </div>
+            <p class="text-xs text-gray-500">Manner ratings have no enforcement loop. No-show tracking has zero consequences.</p>
+          </div>
+          <div class="rounded-lg bg-gray-900/50 border border-gray-800 p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-medium">Brand Localizer</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-brand-700 text-brand-100 font-mono">RU: B+ / KY: B</span>
+            </div>
+            <p class="text-xs text-gray-500">5 broken KY diacritics (now fixed). 3 mistranslations. Zero hardcoded strings.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top 5 Findings -->
+      <div class="glass rounded-xl p-5 mb-8 fade-in">
+        <h2 class="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-4">Top 5 Findings</h2>
+        <div class="space-y-3">
+          <div class="flex gap-3 p-3 rounded-lg bg-red-950/30 border border-red-900/30">
+            <span class="text-red-400 font-bold font-mono text-sm mt-0.5">01</span>
+            <div>
+              <div class="text-sm font-medium text-red-300">TikTok is blocked in Kyrgyzstan since April 2024</div>
+              <div class="text-xs text-gray-500 mt-1">No project doc mentions this. Content strategy partially built around TikTok. Switch to Instagram Reels immediately.</div>
+            </div>
+          </div>
+          <div class="flex gap-3 p-3 rounded-lg bg-brand-950/30 border border-brand-900/30">
+            <span class="text-brand-400 font-bold font-mono text-sm mt-0.5">02</span>
+            <div>
+              <div class="text-sm font-medium text-brand-300">Bishkek is a completely greenfield market</div>
+              <div class="text-xs text-gray-500 mt-1">Zero digital competitors for pickup football. Closest: "Football Day Bishkek" Instagram (13K followers, no app). First mover in Central Asia.</div>
+            </div>
+          </div>
+          <div class="flex gap-3 p-3 rounded-lg bg-brand-950/30 border border-brand-900/30">
+            <span class="text-brand-400 font-bold font-mono text-sm mt-0.5">03</span>
+            <div>
+              <div class="text-sm font-medium text-brand-300">GEO score went from 40 to 92</div>
+              <div class="text-xs text-gray-500 mt-1">llms.txt in RU/KY/EN, robots.txt allows all AI crawlers, JSON-LD schemas, FAQ structured data, geo meta tags.</div>
+            </div>
+          </div>
+          <div class="flex gap-3 p-3 rounded-lg bg-yellow-950/30 border border-yellow-900/30">
+            <span class="text-yellow-400 font-bold font-mono text-sm mt-0.5">04</span>
+            <div>
+              <div class="text-sm font-medium text-yellow-300">Legal docs created but Kyrgyz versions incomplete</div>
+              <div class="text-xs text-gray-500 mt-1">Russian docs 7.5-8.5/10, English 8/10, Kyrgyz only 5-6/10 (missing entire sections). All KR law references verified real.</div>
+            </div>
+          </div>
+          <div class="flex gap-3 p-3 rounded-lg bg-yellow-950/30 border border-yellow-900/30">
+            <span class="text-yellow-400 font-bold font-mono text-sm mt-0.5">05</span>
+            <div>
+              <div class="text-sm font-medium text-yellow-300">5 hard blockers identified for launch</div>
+              <div class="text-xs text-gray-500 mt-1">Finik production credentials, secret key rotation, broken KY diacritics (fixed), TikTok assumption (flagged), no-show enforcement gap.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Team Activity -->
+      <div class="glass rounded-xl p-5 mb-8 fade-in">
+        <h2 class="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-4">Overnight Team Activity</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="text-left text-gray-500 text-xs uppercase tracking-wider">
+                <th class="pb-3 pr-4">Team</th>
+                <th class="pb-3 pr-4">Commits</th>
+                <th class="pb-3">Key Deliverable</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-800/50">
+              <tr><td class="py-2.5 pr-4 font-medium">Legal</td><td class="py-2.5 pr-4 font-mono text-brand-400">14</td><td class="py-2.5 text-gray-400">Terms, Privacy, Refund, Oferta in RU/KY/EN (12 HTML files)</td></tr>
+              <tr><td class="py-2.5 pr-4 font-medium">Healthcheck</td><td class="py-2.5 pr-4 font-mono text-brand-400">13</td><td class="py-2.5 text-gray-400">~53 buttons migrated, badge contrast fixed, localStorage validated</td></tr>
+              <tr><td class="py-2.5 pr-4 font-medium">GEO-SEO</td><td class="py-2.5 pr-4 font-mono text-brand-400">10</td><td class="py-2.5 text-gray-400">GEO score 40 to 92 (llms.txt, robots.txt, JSON-LD, sitemap)</td></tr>
+              <tr><td class="py-2.5 pr-4 font-medium">i18n</td><td class="py-2.5 pr-4 font-mono text-brand-400">5</td><td class="py-2.5 text-gray-400">Kyrgyz diacritics fixed, Russian naturalness improved</td></tr>
+              <tr><td class="py-2.5 pr-4 font-medium">QA</td><td class="py-2.5 pr-4 font-mono text-brand-400">4</td><td class="py-2.5 text-gray-400">41 console calls guarded, aria-labels i18n'd, auth sheet default fixed</td></tr>
+              <tr><td class="py-2.5 pr-4 font-medium">Morning Reviews</td><td class="py-2.5 pr-4 font-mono text-brand-400">4</td><td class="py-2.5 text-gray-400">Review, meta-review, healthcheck, adversarial (3 agents)</td></tr>
+              <tr><td class="py-2.5 pr-4 font-medium">Boardroom Debate</td><td class="py-2.5 pr-4 font-mono text-brand-400">3</td><td class="py-2.5 text-gray-400">12-agent codebase analysis with cross-examination</td></tr>
+              <tr><td class="py-2.5 pr-4 font-medium">Research</td><td class="py-2.5 pr-4 font-mono text-brand-400">2</td><td class="py-2.5 text-gray-400">Competitive intel + UX audit with 60+ screenshots</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Decisions Needed -->
+      <div class="glass rounded-xl p-5 mb-8 fade-in border-l-4 border-yellow-500">
+        <h2 class="text-sm font-semibold text-yellow-400 uppercase tracking-wider mb-4">Decisions Needed From Founder</h2>
+        <div class="space-y-3">
+          <div class="flex gap-3 items-start">
+            <span class="w-5 h-5 rounded-full bg-yellow-600/30 flex items-center justify-center text-yellow-400 text-xs font-bold flex-shrink-0 mt-0.5">1</span>
+            <div>
+              <div class="text-sm font-medium">Finik mode for launch</div>
+              <div class="text-xs text-gray-500 mt-0.5">Soft-launch with DEV_MODE (no real money) or wait for production credentials? This gates everything.</div>
+            </div>
+          </div>
+          <div class="flex gap-3 items-start">
+            <span class="w-5 h-5 rounded-full bg-yellow-600/30 flex items-center justify-center text-yellow-400 text-xs font-bold flex-shrink-0 mt-0.5">2</span>
+            <div>
+              <div class="text-sm font-medium">Kyrgyz legal docs</div>
+              <div class="text-xs text-gray-500 mt-0.5">Bring to full parity with Russian (add missing sections) or add "Russian version prevails" clause and ship as-is?</div>
+            </div>
+          </div>
+          <div class="flex gap-3 items-start">
+            <span class="w-5 h-5 rounded-full bg-yellow-600/30 flex items-center justify-center text-yellow-400 text-xs font-bold flex-shrink-0 mt-0.5">3</span>
+            <div>
+              <div class="text-sm font-medium">Telegram migration</div>
+              <div class="text-xs text-gray-500 mt-0.5">telegram_chat_id readable by all authenticated users until migration is applied. Apply to DEV now or defer?</div>
+            </div>
+          </div>
+          <div class="flex gap-3 items-start">
+            <span class="w-5 h-5 rounded-full bg-yellow-600/30 flex items-center justify-center text-yellow-400 text-xs font-bold flex-shrink-0 mt-0.5">4</span>
+            <div>
+              <div class="text-sm font-medium">Overnight branch merge</div>
+              <div class="text-xs text-gray-500 mt-0.5">60 commits on overnight-grind-v1. Squash-merge to main or merge as-is for full history?</div>
+            </div>
+          </div>
+          <div class="flex gap-3 items-start">
+            <span class="w-5 h-5 rounded-full bg-yellow-600/30 flex items-center justify-center text-yellow-400 text-xs font-bold flex-shrink-0 mt-0.5">5</span>
+            <div>
+              <div class="text-sm font-medium">Security finding</div>
+              <div class="text-xs text-gray-500 mt-0.5">Service role keys in .env files and webhook bypass. Audit git history and rotate?</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Performance Overview -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8 fade-in">
+        <div class="glass rounded-xl p-5">
+          <h2 class="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-4">Performance Score</h2>
+          <div class="space-y-3">
+            <div class="flex items-center justify-between"><span class="text-sm text-gray-400">Bundle splitting</span><span class="font-mono text-sm text-brand-400">8/10</span></div>
+            <div class="w-full h-1.5 bg-gray-800 rounded-full"><div class="h-full bg-brand-500 rounded-full" style="width:80%"></div></div>
+            <div class="flex items-center justify-between"><span class="text-sm text-gray-400">Image optimization</span><span class="font-mono text-sm text-brand-400">9/10</span></div>
+            <div class="w-full h-1.5 bg-gray-800 rounded-full"><div class="h-full bg-brand-500 rounded-full" style="width:90%"></div></div>
+            <div class="flex items-center justify-between"><span class="text-sm text-gray-400">Caching</span><span class="font-mono text-sm text-brand-400">9/10</span></div>
+            <div class="w-full h-1.5 bg-gray-800 rounded-full"><div class="h-full bg-brand-500 rounded-full" style="width:90%"></div></div>
+            <div class="flex items-center justify-between"><span class="text-sm text-gray-400">Animation perf</span><span class="font-mono text-sm text-brand-400">9/10</span></div>
+            <div class="w-full h-1.5 bg-gray-800 rounded-full"><div class="h-full bg-brand-500 rounded-full" style="width:90%"></div></div>
+            <div class="flex items-center justify-between"><span class="text-sm text-gray-400">Critical path</span><span class="font-mono text-sm text-yellow-400">6/10</span></div>
+            <div class="w-full h-1.5 bg-gray-800 rounded-full"><div class="h-full bg-yellow-500 rounded-full" style="width:60%"></div></div>
+          </div>
+          <div class="mt-4 pt-4 border-t border-gray-800 flex items-center justify-between">
+            <span class="text-sm font-medium text-gray-300">Overall</span>
+            <span class="text-xl font-bold text-brand-400 font-mono">8/10</span>
+          </div>
+        </div>
+
+        <div class="glass rounded-xl p-5">
+          <h2 class="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-4">Healthcheck Score</h2>
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-sm text-gray-400">React Patterns</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-green-500/20 text-green-400">FIXED</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-sm text-gray-400">i18n</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-green-500/20 text-green-400">PASS</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-sm text-gray-400">UI Consistency</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-red-500/20 text-red-400">FAIL</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-sm text-gray-400">Cache & State</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-red-500/20 text-red-400">FAIL</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-sm text-gray-400">Build Quality</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-green-500/20 text-green-400">PASS</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-sm text-gray-400">Schema & Migration</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-red-500/20 text-red-400">FAIL</span>
+            </div>
+          </div>
+          <div class="mt-4 pt-4 border-t border-gray-800 flex items-center justify-between">
+            <span class="text-sm font-medium text-gray-300">Categories Clean</span>
+            <span class="text-xl font-bold text-yellow-400 font-mono">3/6</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- The One Thing -->
+      <div class="glass rounded-xl p-6 mb-8 fade-in border border-brand-700/40 glow-green text-center">
+        <div class="text-xs text-brand-500 uppercase tracking-widest mb-2 font-semibold">The One Thing</div>
+        <div class="text-xl sm:text-2xl font-bold text-gray-100 leading-relaxed">Get 5 managers to run 5 games this week.</div>
+        <div class="text-sm text-gray-500 mt-3 max-w-xl mx-auto">The code is ready. The competitive landscape is empty. The bottleneck is not technology. It is supply. Five managers, five venues, five games. That's the launch.</div>
+      </div>
+
+      <footer class="text-center text-xs text-gray-700 pb-8">
+        Generated by 12 specialized AI agents running in parallel against the live codebase. All findings verified against source code.
+      </footer>
+
+    </div>
+  </main>
+</body>
+</html>

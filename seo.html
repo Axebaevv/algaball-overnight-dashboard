@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GEO-SEO Report - AlgaBall Overnight</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','sans-serif'],mono:['JetBrains Mono','monospace']},colors:{brand:{50:'#f0fdf4',100:'#dcfce7',200:'#bbf7d0',300:'#86efac',400:'#4ade80',500:'#22c55e',600:'#16a34a',700:'#15803d',800:'#166534',900:'#14532d'}}}}}</script>
+  <style>
+    body{font-family:'Inter',sans-serif;background:#030712;color:#f3f4f6}
+    .glass{background:rgba(17,24,39,0.7);backdrop-filter:blur(12px);border:1px solid rgba(55,65,81,0.5)}
+    .sidebar-link{transition:all 0.15s ease}.sidebar-link:hover{background:rgba(22,163,74,0.1)}
+    .sidebar-link.active{background:rgba(22,163,74,0.15);border-left:3px solid #16a34a}
+    .scrollbar-hide::-webkit-scrollbar{display:none}.scrollbar-hide{-ms-overflow-style:none;scrollbar-width:none}
+    .glow-green{box-shadow:0 0 20px rgba(22,163,74,0.15)}
+  </style>
+</head>
+<body class="min-h-screen">
+  <header class="lg:hidden fixed top-0 left-0 right-0 z-50 glass border-b border-gray-800 px-4 py-3 flex items-center justify-between">
+    <button onclick="document.getElementById('sidebar').classList.toggle('-translate-x-full');document.getElementById('overlay').classList.toggle('hidden')" class="p-2 rounded-lg hover:bg-gray-800"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <span class="font-semibold text-brand-400">GEO-SEO</span>
+    <span class="text-xs text-gray-500">2026-03-20</span>
+  </header>
+  <aside id="sidebar" class="fixed left-0 top-0 bottom-0 w-64 bg-gray-950 border-r border-gray-800 z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col">
+    <div class="p-5 border-b border-gray-800"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-lg bg-brand-600 flex items-center justify-center font-bold text-white text-sm">AB</div><div><div class="font-semibold text-sm">AlgaBall</div><div class="text-xs text-gray-500">Overnight Results</div></div></div></div>
+    <nav class="flex-1 py-3 overflow-y-auto scrollbar-hide">
+      <a href="index.html" class="sidebar-link flex items-center gap-3 px-6 py-2.5 text-sm text-gray-400">Dashboard</a>
+      <a href="debates.html" class="sidebar-link flex items-center gap-3 px-6 py-2.5 text-sm text-gray-400">Boardroom Debates</a>
+      <a href="code-health.html" class="sidebar-link flex items-center gap-3 px-6 py-2.5 text-sm text-gray-400">Code Health</a>
+      <a href="ux-audit.html" class="sidebar-link flex items-center gap-3 px-6 py-2.5 text-sm text-gray-400">UX Audit</a>
+      <a href="seo.html" class="sidebar-link active flex items-center gap-3 px-6 py-2.5 text-sm text-gray-300">GEO-SEO</a>
+      <a href="competitive.html" class="sidebar-link flex items-center gap-3 px-6 py-2.5 text-sm text-gray-400">Market Intel</a>
+      <a href="legal.html" class="sidebar-link flex items-center gap-3 px-6 py-2.5 text-sm text-gray-400">Legal Review</a>
+      <a href="action-plan.html" class="sidebar-link flex items-center gap-3 px-6 py-2.5 text-sm text-gray-400">Action Plan</a>
+      <a href="commits.html" class="sidebar-link flex items-center gap-3 px-6 py-2.5 text-sm text-gray-400">Git Log</a>
+    </nav>
+  </aside>
+  <div id="overlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden" onclick="document.getElementById('sidebar').classList.add('-translate-x-full');this.classList.add('hidden')"></div>
+
+  <main class="lg:ml-64 pt-16 lg:pt-0 min-h-screen">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="mb-8">
+        <div class="flex items-end justify-between">
+          <div>
+            <h1 class="text-3xl font-bold tracking-tight">GEO-SEO Report</h1>
+            <p class="text-gray-500 mt-1 text-sm">10 commits across 6 optimization cycles -- score 40 to 92</p>
+          </div>
+          <div class="text-5xl font-bold text-brand-400 font-mono">92</div>
+        </div>
+      </div>
+
+      <!-- Score Progression Chart -->
+      <div class="glass rounded-xl p-5 mb-8 glow-green">
+        <h2 class="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-4">Score Progression</h2>
+        <div class="flex items-end gap-3 sm:gap-6 h-48">
+          <div class="flex-1 flex flex-col items-center gap-2">
+            <span class="text-sm font-mono text-red-400 font-bold">40</span>
+            <div class="w-full rounded-t-lg relative" style="height:43%">
+              <div class="absolute inset-0 bg-gradient-to-t from-red-600 to-red-500 rounded-t-lg"></div>
+            </div>
+            <div class="text-center"><div class="text-xs text-gray-500 font-semibold">Baseline</div><div class="text-[10px] text-gray-700">Before</div></div>
+          </div>
+          <div class="flex-1 flex flex-col items-center gap-2">
+            <span class="text-sm font-mono text-yellow-400 font-bold">72</span>
+            <div class="w-full rounded-t-lg relative" style="height:78%">
+              <div class="absolute inset-0 bg-gradient-to-t from-yellow-600 to-yellow-500 rounded-t-lg"></div>
+            </div>
+            <div class="text-center"><div class="text-xs text-gray-500 font-semibold">Cycle 1</div><div class="text-[10px] text-gray-700">Critical</div></div>
+          </div>
+          <div class="flex-1 flex flex-col items-center gap-2">
+            <span class="text-sm font-mono text-yellow-300 font-bold">82</span>
+            <div class="w-full rounded-t-lg relative" style="height:89%">
+              <div class="absolute inset-0 bg-gradient-to-t from-yellow-500 to-yellow-400 rounded-t-lg"></div>
+            </div>
+            <div class="text-center"><div class="text-xs text-gray-500 font-semibold">Cycle 2</div><div class="text-[10px] text-gray-700">Medium</div></div>
+          </div>
+          <div class="flex-1 flex flex-col items-center gap-2">
+            <span class="text-sm font-mono text-brand-400 font-bold">85</span>
+            <div class="w-full rounded-t-lg relative" style="height:92%">
+              <div class="absolute inset-0 bg-gradient-to-t from-green-600 to-green-500 rounded-t-lg"></div>
+            </div>
+            <div class="text-center"><div class="text-xs text-gray-500 font-semibold">Cycle 3</div><div class="text-[10px] text-gray-700">Polish</div></div>
+          </div>
+          <div class="flex-1 flex flex-col items-center gap-2">
+            <span class="text-sm font-mono text-brand-400 font-bold">90</span>
+            <div class="w-full rounded-t-lg relative" style="height:97%">
+              <div class="absolute inset-0 bg-gradient-to-t from-green-500 to-green-400 rounded-t-lg"></div>
+            </div>
+            <div class="text-center"><div class="text-xs text-gray-500 font-semibold">Cycle 5</div><div class="text-[10px] text-gray-700">Re-audit</div></div>
+          </div>
+          <div class="flex-1 flex flex-col items-center gap-2">
+            <span class="text-sm font-mono text-brand-300 font-bold">92</span>
+            <div class="w-full rounded-t-lg relative" style="height:100%">
+              <div class="absolute inset-0 bg-gradient-to-t from-brand-500 to-brand-400 rounded-t-lg"></div>
+            </div>
+            <div class="text-center"><div class="text-xs text-brand-400 font-semibold">Final</div><div class="text-[10px] text-gray-700">Polish</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Score Breakdown -->
+      <div class="glass rounded-xl p-5 mb-8">
+        <h2 class="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-4">Final Score Breakdown</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead><tr class="text-left text-gray-500 text-xs uppercase tracking-wider border-b border-gray-800">
+              <th class="pb-3 pr-4">Area</th><th class="pb-3 pr-4 text-center">Score</th><th class="pb-3">Notes</th>
+            </tr></thead>
+            <tbody class="divide-y divide-gray-800/50">
+              <tr><td class="py-2.5 pr-4 text-gray-300">Title tag</td><td class="py-2.5 pr-4 text-center font-mono text-brand-400">10/10</td><td class="py-2.5 text-gray-500 text-xs">"AlgaBall -- Футбол в Бишкеке | Найди игру по уровню"</td></tr>
+              <tr><td class="py-2.5 pr-4 text-gray-300">Meta description</td><td class="py-2.5 pr-4 text-center font-mono text-brand-400">9.5/10</td><td class="py-2.5 text-gray-500 text-xs">Russian, mentions Бишкек, skill matching, payment</td></tr>
+              <tr><td class="py-2.5 pr-4 text-gray-300">Keywords</td><td class="py-2.5 pr-4 text-center font-mono text-brand-400">10/10</td><td class="py-2.5 text-gray-500 text-xs">14 Russian + Kyrgyz search queries</td></tr>
+              <tr><td class="py-2.5 pr-4 text-gray-300">OG/Twitter cards</td><td class="py-2.5 pr-4 text-center font-mono text-brand-400">10/10</td><td class="py-2.5 text-gray-500 text-xs">Russian descriptions, "Бишкек" explicit</td></tr>
+              <tr><td class="py-2.5 pr-4 text-gray-300">Hreflang</td><td class="py-2.5 pr-4 text-center font-mono text-brand-400">10/10</td><td class="py-2.5 text-gray-500 text-xs">ru, ky, en, x-default</td></tr>
+              <tr><td class="py-2.5 pr-4 text-gray-300">Geo meta tags</td><td class="py-2.5 pr-4 text-center font-mono text-brand-400">10/10</td><td class="py-2.5 text-gray-500 text-xs">geo.region, geo.position, ICBM, DC.language</td></tr>
+              <tr><td class="py-2.5 pr-4 text-gray-300">JSON-LD schemas</td><td class="py-2.5 pr-4 text-center font-mono text-brand-400">10/10</td><td class="py-2.5 text-gray-500 text-xs">SoftwareApplication, Organization, SportsActivityLocation, FAQ, WebSite</td></tr>
+              <tr><td class="py-2.5 pr-4 text-gray-300">robots.txt</td><td class="py-2.5 pr-4 text-center font-mono text-brand-400">10/10</td><td class="py-2.5 text-gray-500 text-xs">12 AI bots + Yandex, pointers to llms files</td></tr>
+              <tr><td class="py-2.5 pr-4 text-gray-300">llms.txt</td><td class="py-2.5 pr-4 text-center font-mono text-brand-400">10/10</td><td class="py-2.5 text-gray-500 text-xs">Russian-first with Kyrgyz and English sections</td></tr>
+              <tr><td class="py-2.5 pr-4 text-gray-300">llms-full.txt</td><td class="py-2.5 pr-4 text-center font-mono text-brand-400">10/10</td><td class="py-2.5 text-gray-500 text-xs">Comprehensive: PLAB, payment, guarantee, competition</td></tr>
+              <tr><td class="py-2.5 pr-4 text-gray-300">Noscript content</td><td class="py-2.5 pr-4 text-center font-mono text-brand-400">10/10</td><td class="py-2.5 text-gray-500 text-xs">6 sections: RU main, venue, payment, KY, EN, links</td></tr>
+              <tr><td class="py-2.5 pr-4 text-gray-300">ai-plugin.json</td><td class="py-2.5 pr-4 text-center font-mono text-brand-400">10/10</td><td class="py-2.5 text-gray-500 text-xs">Russian-first description_for_model</td></tr>
+              <tr><td class="py-2.5 pr-4 text-gray-300">_headers / _redirects</td><td class="py-2.5 pr-4 text-center font-mono text-brand-400">10/10</td><td class="py-2.5 text-gray-500 text-xs">Security headers, CORS on AI files, SPA routing</td></tr>
+              <tr><td class="py-2.5 pr-4 text-gray-300">Sitemap</td><td class="py-2.5 pr-4 text-center font-mono text-yellow-400">7/10</td><td class="py-2.5 text-gray-500 text-xs">3 URLs (SPA limitation), llms entries</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- FAQ Questions -->
+      <div class="glass rounded-xl p-5 mb-8">
+        <h2 class="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-4">Citable FAQ Questions (8 Targeting Real Search Queries)</h2>
+        <div class="space-y-2">
+          <div class="p-3 rounded-lg bg-gray-900/50 flex items-center justify-between">
+            <span class="text-sm text-gray-300">Где поиграть в футбол в Бишкеке?</span>
+            <span class="text-xs text-gray-600 font-mono">RU / 156 words</span>
+          </div>
+          <div class="p-3 rounded-lg bg-gray-900/50 flex items-center justify-between">
+            <span class="text-sm text-gray-300">Бишкекте футбол ойноо үчүн кайда барса болот?</span>
+            <span class="text-xs text-gray-600 font-mono">KY / 68 words</span>
+          </div>
+          <div class="p-3 rounded-lg bg-gray-900/50 flex items-center justify-between">
+            <span class="text-sm text-gray-300">Как арендовать футбольное поле в Бишкеке?</span>
+            <span class="text-xs text-gray-600 font-mono">RU / 78 words</span>
+          </div>
+          <div class="p-3 rounded-lg bg-gray-900/50 flex items-center justify-between">
+            <span class="text-sm text-gray-300">Какое приложение для любительского футбола лучшее?</span>
+            <span class="text-xs text-gray-600 font-mono">RU / 71 words</span>
+          </div>
+          <div class="p-3 rounded-lg bg-gray-900/50 flex items-center justify-between">
+            <span class="text-sm text-gray-300">Сколько стоит поиграть в футбол в Бишкеке?</span>
+            <span class="text-xs text-gray-600 font-mono">RU / 52 words</span>
+          </div>
+          <div class="p-3 rounded-lg bg-gray-900/50 flex items-center justify-between">
+            <span class="text-sm text-gray-300">Как работает система рейтинга PLAB?</span>
+            <span class="text-xs text-gray-600 font-mono">RU / 73 words</span>
+          </div>
+          <div class="p-3 rounded-lg bg-gray-900/50 flex items-center justify-between">
+            <span class="text-sm text-gray-300">Есть ли AlgaBall в Алматы или Ташкенте?</span>
+            <span class="text-xs text-gray-600 font-mono">RU / 38 words</span>
+          </div>
+          <div class="p-3 rounded-lg bg-gray-900/50 flex items-center justify-between">
+            <span class="text-sm text-gray-300">Как оплатить игру через AlgaBall?</span>
+            <span class="text-xs text-gray-600 font-mono">RU / 62 words</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Human Actions Needed -->
+      <div class="glass rounded-xl p-5 mb-8 border-l-4 border-yellow-500">
+        <h2 class="text-sm font-semibold text-yellow-400 uppercase tracking-wider mb-4">Needs Human Action</h2>
+        <div class="space-y-2 text-sm">
+          <div class="flex items-center gap-2 text-gray-300"><span class="w-1.5 h-1.5 rounded-full bg-yellow-400 flex-shrink-0"></span> Verify site in Yandex Webmaster and submit sitemap</div>
+          <div class="flex items-center gap-2 text-gray-300"><span class="w-1.5 h-1.5 rounded-full bg-yellow-400 flex-shrink-0"></span> Create/claim AlgaBall business listing on 2GIS</div>
+          <div class="flex items-center gap-2 text-gray-300"><span class="w-1.5 h-1.5 rounded-full bg-yellow-400 flex-shrink-0"></span> Create Google Business Profile for AlgaBall in Bishkek</div>
+          <div class="flex items-center gap-2 text-gray-300"><span class="w-1.5 h-1.5 rounded-full bg-yellow-400 flex-shrink-0"></span> Submit sitemap.xml to Google Search Console and Yandex Webmaster</div>
+          <div class="flex items-center gap-2 text-gray-300"><span class="w-1.5 h-1.5 rounded-full bg-yellow-400 flex-shrink-0"></span> Test JSON-LD at schema.org/validator and Google Rich Results Test</div>
+          <div class="flex items-center gap-2 text-gray-300"><span class="w-1.5 h-1.5 rounded-full bg-yellow-400 flex-shrink-0"></span> Add actual phone number to SportsActivityLocation schema</div>
+          <div class="flex items-center gap-2 text-gray-300"><span class="w-1.5 h-1.5 rounded-full bg-yellow-400 flex-shrink-0"></span> Ensure @algaball Telegram and @algaball.kg Instagram have SEO-rich bios</div>
+        </div>
+      </div>
+
+      <!-- Commits -->
+      <div class="glass rounded-xl p-5 mb-8">
+        <h2 class="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-4">SEO Commits (10 total)</h2>
+        <div class="space-y-2">
+          <div class="flex items-start gap-3 text-sm"><span class="font-mono text-gray-600 flex-shrink-0 text-xs mt-0.5">b59ebb0</span><span class="text-gray-400">llms.txt rewrite in RU/KY/EN with citable passages</span></div>
+          <div class="flex items-start gap-3 text-sm"><span class="font-mono text-gray-600 flex-shrink-0 text-xs mt-0.5">2fa58d2</span><span class="text-gray-400">robots.txt expansion with YandexBot + AI crawlers</span></div>
+          <div class="flex items-start gap-3 text-sm"><span class="font-mono text-gray-600 flex-shrink-0 text-xs mt-0.5">95b2be4</span><span class="text-gray-400">JSON-LD enhancement (FAQ, WebApp, ReserveAction, noscript)</span></div>
+          <div class="flex items-start gap-3 text-sm"><span class="font-mono text-gray-600 flex-shrink-0 text-xs mt-0.5">b84ce29</span><span class="text-gray-400">sitemap update with daily frequency and llms.txt</span></div>
+          <div class="flex items-start gap-3 text-sm"><span class="font-mono text-gray-600 flex-shrink-0 text-xs mt-0.5">40bbb7f</span><span class="text-gray-400">llms-full.txt comprehensive AI context document</span></div>
+          <div class="flex items-start gap-3 text-sm"><span class="font-mono text-gray-600 flex-shrink-0 text-xs mt-0.5">c7b0e85</span><span class="text-gray-400">ai-plugin.json + geo meta (ICBM, DC.language)</span></div>
+          <div class="flex items-start gap-3 text-sm"><span class="font-mono text-gray-600 flex-shrink-0 text-xs mt-0.5">9e954ee</span><span class="text-gray-400">Cloudflare _headers for AI crawler files</span></div>
+          <div class="flex items-start gap-3 text-sm"><span class="font-mono text-gray-600 flex-shrink-0 text-xs mt-0.5">4e17166</span><span class="text-gray-400">Cloudflare _redirects for SPA routing</span></div>
+          <div class="flex items-start gap-3 text-sm"><span class="font-mono text-gray-600 flex-shrink-0 text-xs mt-0.5">431329c</span><span class="text-gray-400">Cycle 5: title keywords, FAQ 5-&gt;8, schema fixes</span></div>
+          <div class="flex items-start gap-3 text-sm"><span class="font-mono text-gray-600 flex-shrink-0 text-xs mt-0.5">b3dff00</span><span class="text-gray-400">Cycle 6: twitter card, sports address, security.txt</span></div>
+        </div>
+      </div>
+
+      <footer class="text-center text-xs text-gray-700 pb-8">Source: geo-seo-progress.md, geo-seo-commits.md</footer>
+    </div>
+  </main>
+</body>
+</html>

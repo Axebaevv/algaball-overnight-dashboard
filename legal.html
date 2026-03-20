@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Legal Review - AlgaBall Overnight</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','sans-serif'],mono:['JetBrains Mono','monospace']},colors:{brand:{50:'#f0fdf4',100:'#dcfce7',200:'#bbf7d0',300:'#86efac',400:'#4ade80',500:'#22c55e',600:'#16a34a',700:'#15803d',800:'#166534',900:'#14532d'}}}}}</script>
+  <style>
+    body{font-family:'Inter',sans-serif;background:#030712;color:#f3f4f6}
+    .glass{background:rgba(17,24,39,0.7);backdrop-filter:blur(12px);border:1px solid rgba(55,65,81,0.5)}
+    .sidebar-link{transition:all 0.15s ease}.sidebar-link:hover{background:rgba(22,163,74,0.1)}
+    .sidebar-link.active{background:rgba(22,163,74,0.15);border-left:3px solid #16a34a}
+    .scrollbar-hide::-webkit-scrollbar{display:none}.scrollbar-hide{-ms-overflow-style:none;scrollbar-width:none}
+  </style>
+</head>
+<body class="min-h-screen">
+  <header class="lg:hidden fixed top-0 left-0 right-0 z-50 glass border-b border-gray-800 px-4 py-3 flex items-center justify-between">
+    <button onclick="document.getElementById('sidebar').classList.toggle('-translate-x-full');document.getElementById('overlay').classList.toggle('hidden')" class="p-2 rounded-lg hover:bg-gray-800"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <span class="font-semibold text-brand-400">Legal Review</span>
+    <span class="text-xs text-gray-500">2026-03-20</span>
+  </header>
+  <aside id="sidebar" class="fixed left-0 top-0 bottom-0 w-64 bg-gray-950 border-r border-gray-800 z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col">
+    <div class="p-5 border-b border-gray-800"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-lg bg-brand-600 flex items-center justify-center font-bold text-white text-sm">AB</div><div><div class="font-semibold text-sm">AlgaBall</div><div class="text-xs text-gray-500">Overnight Results</div></div></div></div>
+    <nav class="flex-1 py-3 overflow-y-auto scrollbar-hide">
+      <a href="index.html" class="sidebar-link flex items-center gap-3 px-6 py-2.5 text-sm text-gray-400">Dashboard</a>
+      <a href="debates.html" class="sidebar-link flex items-center gap-3 px-6 py-2.5 text-sm text-gray-400">Boardroom Debates</a>
+      <a href="code-health.html" class="sidebar-link flex items-center gap-3 px-6 py-2.5 text-sm text-gray-400">Code Health</a>
+      <a href="ux-audit.html" class="sidebar-link flex items-center gap-3 px-6 py-2.5 text-sm text-gray-400">UX Audit</a>
+      <a href="seo.html" class="sidebar-link flex items-center gap-3 px-6 py-2.5 text-sm text-gray-400">GEO-SEO</a>
+      <a href="competitive.html" class="sidebar-link flex items-center gap-3 px-6 py-2.5 text-sm text-gray-400">Market Intel</a>
+      <a href="legal.html" class="sidebar-link active flex items-center gap-3 px-6 py-2.5 text-sm text-gray-300">Legal Review</a>
+      <a href="action-plan.html" class="sidebar-link flex items-center gap-3 px-6 py-2.5 text-sm text-gray-400">Action Plan</a>
+      <a href="commits.html" class="sidebar-link flex items-center gap-3 px-6 py-2.5 text-sm text-gray-400">Git Log</a>
+    </nav>
+  </aside>
+  <div id="overlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden" onclick="document.getElementById('sidebar').classList.add('-translate-x-full');this.classList.add('hidden')"></div>
+
+  <main class="lg:ml-64 pt-16 lg:pt-0 min-h-screen">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="mb-8">
+        <h1 class="text-3xl font-bold tracking-tight">Legal Document Review</h1>
+        <p class="text-gray-500 mt-1 text-sm">12 legal HTML files created in RU/KY/EN -- adversarial quality review</p>
+      </div>
+
+      <!-- Quality Scores -->
+      <div class="glass rounded-xl p-5 mb-8">
+        <h2 class="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-4">Quality Scores by Document and Language</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead><tr class="text-left text-gray-500 text-xs uppercase tracking-wider border-b border-gray-800">
+              <th class="pb-3 pr-4">Document</th><th class="pb-3 pr-4 text-center">Russian</th><th class="pb-3 pr-4 text-center">Kyrgyz</th><th class="pb-3 text-center">English</th>
+            </tr></thead>
+            <tbody class="divide-y divide-gray-800/50">
+              <tr>
+                <td class="py-3 pr-4 font-medium">Terms of Service</td>
+                <td class="py-3 pr-4 text-center"><span class="font-mono text-brand-400">7.5/10</span></td>
+                <td class="py-3 pr-4 text-center"><span class="font-mono text-yellow-400">5.5/10</span></td>
+                <td class="py-3 text-center"><span class="font-mono text-brand-400">8/10</span></td>
+              </tr>
+              <tr>
+                <td class="py-3 pr-4 font-medium">Privacy Policy</td>
+                <td class="py-3 pr-4 text-center"><span class="font-mono text-brand-400">8/10</span></td>
+                <td class="py-3 pr-4 text-center"><span class="font-mono text-red-400">5/10</span></td>
+                <td class="py-3 text-center"><span class="font-mono text-brand-400">8/10</span></td>
+              </tr>
+              <tr>
+                <td class="py-3 pr-4 font-medium">Refund Policy</td>
+                <td class="py-3 pr-4 text-center"><span class="font-mono text-brand-400">8.5/10</span></td>
+                <td class="py-3 pr-4 text-center"><span class="font-mono text-yellow-400">6/10</span></td>
+                <td class="py-3 text-center"><span class="font-mono text-brand-400">8.5/10</span></td>
+              </tr>
+              <tr>
+                <td class="py-3 pr-4 font-medium">Public Offer (Oferta)</td>
+                <td class="py-3 pr-4 text-center"><span class="font-mono text-brand-400">8.5/10</span></td>
+                <td class="py-3 pr-4 text-center"><span class="font-mono text-yellow-400">6/10</span></td>
+                <td class="py-3 text-center"><span class="font-mono text-brand-400">8/10</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Positive Findings -->
+      <div class="glass rounded-xl p-5 mb-8">
+        <h2 class="text-sm font-semibold text-brand-400 uppercase tracking-wider mb-4">What's Correct</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-3 rounded-lg bg-brand-950/20 border border-brand-900/20 text-sm text-gray-400">All KR law references are REAL (Personal Data Law #58, Civil Code Art. 396/398, Consumer Protection #90)</div>
+          <div class="p-3 rounded-lg bg-brand-950/20 border border-brand-900/20 text-sm text-gray-400">IP (Individual Entrepreneur) used consistently -- never OsOO, never LLC</div>
+          <div class="p-3 rounded-lg bg-brand-950/20 border border-brand-900/20 text-sm text-gray-400">Manner rating anonymity properly described in all languages</div>
+          <div class="p-3 rounded-lg bg-brand-950/20 border border-brand-900/20 text-sm text-gray-400">Finik described accurately as OsOO "Sistema QuickPay"</div>
+          <div class="p-3 rounded-lg bg-brand-950/20 border border-brand-900/20 text-sm text-gray-400">Refund policy matches actual code behavior (2h window, 2% fee)</div>
+          <div class="p-3 rounded-lg bg-brand-950/20 border border-brand-900/20 text-sm text-gray-400">Payment data NOT stored by platform (Finik handles card data)</div>
+          <div class="p-3 rounded-lg bg-brand-950/20 border border-brand-900/20 text-sm text-gray-400">Age requirement 16+ matches consent_age_16 DB field</div>
+          <div class="p-3 rounded-lg bg-brand-950/20 border border-brand-900/20 text-sm text-gray-400">Third parties listed accurately: Finik, Supabase, Resend, Sentry</div>
+        </div>
+      </div>
+
+      <!-- Issues to Fix -->
+      <div class="glass rounded-xl p-5 mb-8 border-l-4 border-yellow-500">
+        <h2 class="text-sm font-semibold text-yellow-400 uppercase tracking-wider mb-4">Issues to Fix</h2>
+        <div class="space-y-3">
+          <div class="p-3 rounded-lg bg-yellow-950/20 border border-yellow-900/30">
+            <div class="text-sm font-medium text-yellow-300">Kyrgyz versions are structurally incomplete</div>
+            <div class="text-xs text-gray-500 mt-1">Missing 4 entire sections vs Russian (Intellectual Property, Personal Data, Modification, Roles). Users reading in Kyrgyz get materially less information.</div>
+          </div>
+          <div class="p-3 rounded-lg bg-yellow-950/20 border border-yellow-900/30">
+            <div class="text-sm font-medium text-yellow-300">Mistranslation in terms-ky.html</div>
+            <div class="text-xs text-gray-500 mt-1">"korunbostuktuk" (invisibility) should be "kelbei kaluu" (no-show). Wrong Kyrgyz word used.</div>
+          </div>
+          <div class="p-3 rounded-lg bg-yellow-950/20 border border-yellow-900/30">
+            <div class="text-sm font-medium text-yellow-300">Add governing language clause</div>
+            <div class="text-xs text-gray-500 mt-1">Standard CIS practice: "In case of discrepancies between language versions, the Russian version prevails."</div>
+          </div>
+          <div class="p-3 rounded-lg bg-yellow-950/20 border border-yellow-900/30">
+            <div class="text-sm font-medium text-yellow-300">No actual IP registration number</div>
+            <div class="text-xs text-gray-500 mt-1">Placeholder "IP Baltabaev Zhamin" used. Real registration details should be filled in before launch.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Files Created -->
+      <div class="glass rounded-xl p-5 mb-8">
+        <h2 class="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-4">Files Created (14 commits)</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead><tr class="text-left text-gray-500 text-xs uppercase tracking-wider border-b border-gray-800">
+              <th class="pb-3 pr-4">Document</th><th class="pb-3 pr-4 text-center">RU</th><th class="pb-3 pr-4 text-center">KY</th><th class="pb-3 text-center">EN</th>
+            </tr></thead>
+            <tbody class="divide-y divide-gray-800/50">
+              <tr><td class="py-2.5 pr-4 text-gray-300">Terms of Service</td><td class="py-2.5 pr-4 text-center font-mono text-xs text-gray-500">terms-ru.html</td><td class="py-2.5 pr-4 text-center font-mono text-xs text-gray-500">terms-ky.html</td><td class="py-2.5 text-center font-mono text-xs text-gray-500">terms-en.html</td></tr>
+              <tr><td class="py-2.5 pr-4 text-gray-300">Privacy Policy</td><td class="py-2.5 pr-4 text-center font-mono text-xs text-gray-500">privacy-ru.html</td><td class="py-2.5 pr-4 text-center font-mono text-xs text-gray-500">privacy-ky.html</td><td class="py-2.5 text-center font-mono text-xs text-gray-500">privacy-en.html</td></tr>
+              <tr><td class="py-2.5 pr-4 text-gray-300">Refund Policy</td><td class="py-2.5 pr-4 text-center font-mono text-xs text-gray-500">refund-ru.html</td><td class="py-2.5 pr-4 text-center font-mono text-xs text-gray-500">refund-ky.html</td><td class="py-2.5 text-center font-mono text-xs text-gray-500">refund-en.html</td></tr>
+              <tr><td class="py-2.5 pr-4 text-gray-300">Public Offer (Oferta)</td><td class="py-2.5 pr-4 text-center font-mono text-xs text-gray-500">oferta-ru.html</td><td class="py-2.5 pr-4 text-center font-mono text-xs text-gray-500">oferta-ky.html</td><td class="py-2.5 text-center font-mono text-xs text-gray-500">oferta-en.html</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="mt-3 text-xs text-gray-500">All docs are self-contained HTML, mobile-first responsive, brand green header, language switcher, print-friendly.</div>
+      </div>
+
+      <!-- Key Legal Facts -->
+      <div class="glass rounded-xl p-5 mb-8">
+        <h2 class="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-4">Key Legal Facts (From Codebase)</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 text-sm">
+          <div class="flex justify-between py-2 border-b border-gray-800/50"><span class="text-gray-500">Entity type</span><span class="text-gray-300">IP (Individual Entrepreneur)</span></div>
+          <div class="flex justify-between py-2 border-b border-gray-800/50"><span class="text-gray-500">Payment processor</span><span class="text-gray-300">Finik (OsOO "Sistema QuickPay")</span></div>
+          <div class="flex justify-between py-2 border-b border-gray-800/50"><span class="text-gray-500">Refund window</span><span class="text-gray-300">2 hours before start</span></div>
+          <div class="flex justify-between py-2 border-b border-gray-800/50"><span class="text-gray-500">Refund fee</span><span class="text-gray-300">2% Finik commission</span></div>
+          <div class="flex justify-between py-2 border-b border-gray-800/50"><span class="text-gray-500">Minimum age</span><span class="text-gray-300">16 years</span></div>
+          <div class="flex justify-between py-2 border-b border-gray-800/50"><span class="text-gray-500">Jurisdiction</span><span class="text-gray-300">Bishkek, Kyrgyz Republic</span></div>
+          <div class="flex justify-between py-2 border-b border-gray-800/50"><span class="text-gray-500">Data storage</span><span class="text-gray-300">Supabase (AWS), TLS 1.2+ / AES-256</span></div>
+          <div class="flex justify-between py-2 border-b border-gray-800/50"><span class="text-gray-500">Manner ratings</span><span class="text-gray-300">Anonymous (jersey number only)</span></div>
+        </div>
+      </div>
+
+      <footer class="text-center text-xs text-gray-700 pb-8">Source: legal-review.md, legal-commits.md, adversarial-review.md</footer>
+    </div>
+  </main>
+</body>
+</html>

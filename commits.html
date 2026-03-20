@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Git Log - AlgaBall Overnight</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','sans-serif'],mono:['JetBrains Mono','monospace']},colors:{brand:{50:'#f0fdf4',100:'#dcfce7',200:'#bbf7d0',300:'#86efac',400:'#4ade80',500:'#22c55e',600:'#16a34a',700:'#15803d',800:'#166534',900:'#14532d'}}}}}</script>
+  <style>
+    body{font-family:'Inter',sans-serif;background:#030712;color:#f3f4f6}
+    .glass{background:rgba(17,24,39,0.7);backdrop-filter:blur(12px);border:1px solid rgba(55,65,81,0.5)}
+    .sidebar-link{transition:all 0.15s ease}.sidebar-link:hover{background:rgba(22,163,74,0.1)}
+    .sidebar-link.active{background:rgba(22,163,74,0.15);border-left:3px solid #16a34a}
+    .scrollbar-hide::-webkit-scrollbar{display:none}.scrollbar-hide{-ms-overflow-style:none;scrollbar-width:none}
+    .timeline-dot{position:relative}.timeline-dot::before{content:'';position:absolute;left:-20px;top:8px;width:8px;height:8px;border-radius:50%;background:#16a34a}
+    .timeline-line{border-left:2px solid rgba(55,65,81,0.5);margin-left:3px;padding-left:24px}
+  </style>
+</head>
+<body class="min-h-screen">
+  <header class="lg:hidden fixed top-0 left-0 right-0 z-50 glass border-b border-gray-800 px-4 py-3 flex items-center justify-between">
+    <button onclick="document.getElementById('sidebar').classList.toggle('-translate-x-full');document.getElementById('overlay').classList.toggle('hidden')" class="p-2 rounded-lg hover:bg-gray-800"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <span class="font-semibold text-brand-400">Git Log</span>
+    <span class="text-xs text-gray-500">2026-03-20</span>
+  </header>
+  <aside id="sidebar" class="fixed left-0 top-0 bottom-0 w-64 bg-gray-950 border-r border-gray-800 z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col">
+    <div class="p-5 border-b border-gray-800"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-lg bg-brand-600 flex items-center justify-center font-bold text-white text-sm">AB</div><div><div class="font-semibold text-sm">AlgaBall</div><div class="text-xs text-gray-500">Overnight Results</div></div></div></div>
+    <nav class="flex-1 py-3 overflow-y-auto scrollbar-hide">
+      <a href="index.html" class="sidebar-link flex items-center gap-3 px-6 py-2.5 text-sm text-gray-400">Dashboard</a>
+      <a href="debates.html" class="sidebar-link flex items-center gap-3 px-6 py-2.5 text-sm text-gray-400">Boardroom Debates</a>
+      <a href="code-health.html" class="sidebar-link flex items-center gap-3 px-6 py-2.5 text-sm text-gray-400">Code Health</a>
+      <a href="ux-audit.html" class="sidebar-link flex items-center gap-3 px-6 py-2.5 text-sm text-gray-400">UX Audit</a>
+      <a href="seo.html" class="sidebar-link flex items-center gap-3 px-6 py-2.5 text-sm text-gray-400">GEO-SEO</a>
+      <a href="competitive.html" class="sidebar-link flex items-center gap-3 px-6 py-2.5 text-sm text-gray-400">Market Intel</a>
+      <a href="legal.html" class="sidebar-link flex items-center gap-3 px-6 py-2.5 text-sm text-gray-400">Legal Review</a>
+      <a href="action-plan.html" class="sidebar-link flex items-center gap-3 px-6 py-2.5 text-sm text-gray-400">Action Plan</a>
+      <a href="commits.html" class="sidebar-link active flex items-center gap-3 px-6 py-2.5 text-sm text-gray-300">Git Log</a>
+    </nav>
+  </aside>
+  <div id="overlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden" onclick="document.getElementById('sidebar').classList.add('-translate-x-full');this.classList.add('hidden')"></div>
+
+  <main class="lg:ml-64 pt-16 lg:pt-0 min-h-screen">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="mb-8">
+        <h1 class="text-3xl font-bold tracking-tight">Overnight Git Log</h1>
+        <p class="text-gray-500 mt-1 text-sm">62 commits on overnight-grind-v1 branch, grouped by team</p>
+      </div>
+
+      <!-- Morning Reviews (4 commits) -->
+      <div class="glass rounded-xl p-5 mb-6">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-3 h-3 rounded-full bg-purple-500"></span>
+          <h2 class="text-sm font-semibold text-gray-300 uppercase tracking-wider">Morning Reviews</h2>
+          <span class="text-xs text-gray-600 font-mono">4 commits</span>
+        </div>
+        <div class="timeline-line space-y-3">
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">a740c92</span><span class="text-sm text-gray-400">fix(morning-health): move useMemo before early return in ManagerRatePlayer</span></div></div>
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">--</span><span class="text-sm text-gray-400">docs: morning healthcheck report</span></div></div>
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">--</span><span class="text-sm text-gray-400">docs: meta-review (review of the review)</span></div></div>
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">--</span><span class="text-sm text-gray-400">docs: adversarial review of all overnight work</span></div></div>
+        </div>
+      </div>
+
+      <!-- Legal (14 commits) -->
+      <div class="glass rounded-xl p-5 mb-6">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-3 h-3 rounded-full bg-blue-500"></span>
+          <h2 class="text-sm font-semibold text-gray-300 uppercase tracking-wider">Legal Docs</h2>
+          <span class="text-xs text-gray-600 font-mono">14 commits</span>
+        </div>
+        <div class="timeline-line space-y-3">
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">28a82ed</span><span class="text-sm text-gray-400">docs(legal): terms of service in Russian</span></div></div>
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">6b74f56</span><span class="text-sm text-gray-400">docs(legal): privacy policy in Russian</span></div></div>
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">b130b62</span><span class="text-sm text-gray-400">docs(legal): refund policy in Russian</span></div></div>
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">e03bfc0</span><span class="text-sm text-gray-400">docs(legal): public offer (oferta) in Russian</span></div></div>
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">fa7ef43</span><span class="text-sm text-gray-400">docs(legal): terms of service in Kyrgyz</span></div></div>
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">6066e7d</span><span class="text-sm text-gray-400">docs(legal): privacy policy in Kyrgyz</span></div></div>
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">beef124</span><span class="text-sm text-gray-400">docs(legal): refund policy in Kyrgyz</span></div></div>
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">1024d7c</span><span class="text-sm text-gray-400">docs(legal): public offer (oferta) in Kyrgyz</span></div></div>
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">0f13010</span><span class="text-sm text-gray-400">docs(legal): terms of service in English</span></div></div>
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">54ac7df</span><span class="text-sm text-gray-400">docs(legal): privacy policy in English</span></div></div>
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">8e814f5</span><span class="text-sm text-gray-400">docs(legal): refund policy in English</span></div></div>
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">f75c30d</span><span class="text-sm text-gray-400">docs(legal): public offer (oferta) in English</span></div></div>
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">2481bf0</span><span class="text-sm text-gray-400">docs(legal): integrate into app (Auth links, i18n, sitemap)</span></div></div>
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">f979377</span><span class="text-sm text-gray-400">docs(legal): add Sentry to privacy policy third parties</span></div></div>
+        </div>
+      </div>
+
+      <!-- Healthcheck (13 commits) -->
+      <div class="glass rounded-xl p-5 mb-6">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-3 h-3 rounded-full bg-green-500"></span>
+          <h2 class="text-sm font-semibold text-gray-300 uppercase tracking-wider">Healthcheck</h2>
+          <span class="text-xs text-gray-600 font-mono">13 commits</span>
+        </div>
+        <div class="timeline-line space-y-3">
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">19586e0</span><span class="text-sm text-gray-400">fix(health): move useMemo/useEffect hooks before early return in ManagerDashboard</span></div></div>
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">fa49034</span><span class="text-sm text-gray-400">fix(health): resolve TypeScript errors -- null safety and React 19 key prop</span></div></div>
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">40ee32a</span><span class="text-sm text-gray-400">fix(health): guard console.error calls with import.meta.env.DEV</span></div></div>
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">372ac5d</span><span class="text-sm text-gray-400">fix(health): replace raw RPC error messages with translated strings</span></div></div>
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">213c2a1</span><span class="text-sm text-gray-400">fix(health): add aria-label to icon-only close button in SkillProgressionModal</span></div></div>
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">4fcd59a</span><span class="text-sm text-gray-400">fix(health): remove Button variant color overrides across 5 files</span></div></div>
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">14b3723</span><span class="text-sm text-gray-400">fix(health): improve badge contrast for small text on light backgrounds</span></div></div>
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">3d1e6a5</span><span class="text-sm text-gray-400">fix(health): validate localStorage JSON.parse results before use</span></div></div>
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">a3ffca7</span><span class="text-sm text-gray-400">fix(health): wire up hardcoded placeholders to i18n locale keys</span></div></div>
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">d26552f</span><span class="text-sm text-gray-400">fix(health): replace remaining hardcoded placeholders with t() calls</span></div></div>
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">0914687</span><span class="text-sm text-gray-400">fix(health): migrate raw button to Button -- batch 1 (5 files, 14 buttons)</span></div></div>
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">c4fc3a5</span><span class="text-sm text-gray-400">fix(health): migrate raw button to Button -- batch 2 (14 files, ~25 buttons)</span></div></div>
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">c7c0694</span><span class="text-sm text-gray-400">fix(health): migrate raw button to Button -- batch 3 (16 files, ~14 buttons)</span></div></div>
+        </div>
+      </div>
+
+      <!-- GEO-SEO (10 commits) -->
+      <div class="glass rounded-xl p-5 mb-6">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-3 h-3 rounded-full bg-cyan-500"></span>
+          <h2 class="text-sm font-semibold text-gray-300 uppercase tracking-wider">GEO-SEO</h2>
+          <span class="text-xs text-gray-600 font-mono">10 commits</span>
+        </div>
+        <div class="timeline-line space-y-3">
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">b59ebb0</span><span class="text-sm text-gray-400">feat(seo): rewrite llms.txt in Russian/Kyrgyz/English with citable passages</span></div></div>
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">2fa58d2</span><span class="text-sm text-gray-400">feat(seo): expand robots.txt with YandexBot, GoogleOther, and AI crawlers</span></div></div>
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">95b2be4</span><span class="text-sm text-gray-400">feat(seo): enhance JSON-LD schemas, add FAQ, citable noscript content</span></div></div>
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">b84ce29</span><span class="text-sm text-gray-400">feat(seo): update sitemap with daily frequency and llms.txt entry</span></div></div>
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">40bbb7f</span><span class="text-sm text-gray-400">feat(seo): add llms-full.txt with comprehensive AI context</span></div></div>
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">c7b0e85</span><span class="text-sm text-gray-400">feat(seo): add ai-plugin.json, geo meta tags, ICBM coordinates</span></div></div>
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">9e954ee</span><span class="text-sm text-gray-400">feat(seo): add Cloudflare Pages _headers for AI crawler files</span></div></div>
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">4e17166</span><span class="text-sm text-gray-400">feat(seo): add Cloudflare Pages _redirects for SPA routing</span></div></div>
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">431329c</span><span class="text-sm text-gray-400">feat(seo): cycle 5 re-audit -- title keywords, FAQ expansion, schema fixes</span></div></div>
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">b3dff00</span><span class="text-sm text-gray-400">feat(seo): cycle 6 polish -- twitter card, sports address, security.txt</span></div></div>
+        </div>
+      </div>
+
+      <!-- i18n (5 commits) -->
+      <div class="glass rounded-xl p-5 mb-6">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+          <h2 class="text-sm font-semibold text-gray-300 uppercase tracking-wider">i18n</h2>
+          <span class="text-xs text-gray-600 font-mono">5 commits</span>
+        </div>
+        <div class="timeline-line space-y-3">
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">154af32</span><span class="text-sm text-gray-400">fix(i18n): improve Russian/Kyrgyz naturalness for Bishkek audience</span></div></div>
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">0179a9e</span><span class="text-sm text-gray-400">fix(i18n): add missing auth.fields.phonePlaceholder to ru/ky locales</span></div></div>
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">2c41c1b</span><span class="text-sm text-gray-400">fix(i18n): update Kyrgyz profile subtitle to match "pickup football" branding</span></div></div>
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">fd1e88a</span><span class="text-sm text-gray-400">fix(i18n): fix remaining Kyrgyz diacritics in venue schedule template</span></div></div>
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">919e91f</span><span class="text-sm text-gray-400">docs: overnight i18n session report</span></div></div>
+        </div>
+      </div>
+
+      <!-- QA (4 commits) -->
+      <div class="glass rounded-xl p-5 mb-6">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-3 h-3 rounded-full bg-orange-500"></span>
+          <h2 class="text-sm font-semibold text-gray-300 uppercase tracking-wider">QA</h2>
+          <span class="text-xs text-gray-600 font-mono">4 commits</span>
+        </div>
+        <div class="timeline-line space-y-3">
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">a883c4e</span><span class="text-sm text-gray-400">fix(qa): guard 41 console calls with import.meta.env.DEV in store slices</span></div></div>
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">ccd79b2</span><span class="text-sm text-gray-400">fix(qa): add aria.removeField i18n key and translate last hardcoded aria-label</span></div></div>
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">b042225</span><span class="text-sm text-gray-400">fix(qa): replace hardcoded English aria-labels with t() calls</span></div></div>
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">77e80dc</span><span class="text-sm text-gray-400">fix: default auth sheet to signup when triggered by game join</span></div></div>
+        </div>
+      </div>
+
+      <!-- Boardroom (3 commits) -->
+      <div class="glass rounded-xl p-5 mb-6">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-3 h-3 rounded-full bg-pink-500"></span>
+          <h2 class="text-sm font-semibold text-gray-300 uppercase tracking-wider">Boardroom Debate</h2>
+          <span class="text-xs text-gray-600 font-mono">3 commits</span>
+        </div>
+        <div class="timeline-line space-y-3">
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">7d619b0</span><span class="text-sm text-gray-400">docs: overnight boardroom debate report -- 12-agent codebase analysis</span></div></div>
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">2f6457f</span><span class="text-sm text-gray-400">fix: i18n and UX bugs found by boardroom debate agents</span></div></div>
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">25125c4</span><span class="text-sm text-gray-400">docs: add boardroom debate findings to TODO.md</span></div></div>
+        </div>
+      </div>
+
+      <!-- Research (2 commits) -->
+      <div class="glass rounded-xl p-5 mb-6">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-3 h-3 rounded-full bg-indigo-500"></span>
+          <h2 class="text-sm font-semibold text-gray-300 uppercase tracking-wider">Research</h2>
+          <span class="text-xs text-gray-600 font-mono">2 commits</span>
+        </div>
+        <div class="timeline-line space-y-3">
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">21b4e83</span><span class="text-sm text-gray-400">docs(research): competitive intelligence report</span></div></div>
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">40bbb7f</span><span class="text-sm text-gray-400">docs(ux): comprehensive UX audit report</span></div></div>
+        </div>
+      </div>
+
+      <!-- Other -->
+      <div class="glass rounded-xl p-5 mb-6">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-3 h-3 rounded-full bg-gray-500"></span>
+          <h2 class="text-sm font-semibold text-gray-300 uppercase tracking-wider">Other</h2>
+          <span class="text-xs text-gray-600 font-mono">misc</span>
+        </div>
+        <div class="timeline-line space-y-3">
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">fd7b361</span><span class="text-sm text-gray-400">security: prepare migration to hide telegram_chat_id from authenticated users</span></div></div>
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">c840839</span><span class="text-sm text-gray-400">docs(seo): Central Asian football competitor analysis</span></div></div>
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">9d3f5cd</span><span class="text-sm text-gray-400">docs(seo): updated GEO-SEO reports with cycle 5-6 results</span></div></div>
+          <div class="timeline-dot"><div class="flex items-start gap-3"><span class="font-mono text-xs text-gray-600 flex-shrink-0 mt-0.5 w-16">cdf921e</span><span class="text-sm text-gray-400">docs: overnight healthcheck session report</span></div></div>
+        </div>
+      </div>
+
+      <footer class="text-center text-xs text-gray-700 pb-8">Branch: overnight-grind-v1 // 62 commits // 165 files // 5,533 lines added</footer>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UX Audit - AlgaBall Overnight</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','sans-serif'],mono:['JetBrains Mono','monospace']},colors:{brand:{50:'#f0fdf4',100:'#dcfce7',200:'#bbf7d0',300:'#86efac',400:'#4ade80',500:'#22c55e',600:'#16a34a',700:'#15803d',800:'#166534',900:'#14532d'}}}}}</script>
+  <style>
+    body{font-family:'Inter',sans-serif;background:#030712;color:#f3f4f6}
+    .glass{background:rgba(17,24,39,0.7);backdrop-filter:blur(12px);border:1px solid rgba(55,65,81,0.5)}
+    .sidebar-link{transition:all 0.15s ease}.sidebar-link:hover{background:rgba(22,163,74,0.1)}
+    .sidebar-link.active{background:rgba(22,163,74,0.15);border-left:3px solid #16a34a}
+    .scrollbar-hide::-webkit-scrollbar{display:none}.scrollbar-hide{-ms-overflow-style:none;scrollbar-width:none}
+  </style>
+</head>
+<body class="min-h-screen">
+  <header class="lg:hidden fixed top-0 left-0 right-0 z-50 glass border-b border-gray-800 px-4 py-3 flex items-center justify-between">
+    <button onclick="document.getElementById('sidebar').classList.toggle('-translate-x-full');document.getElementById('overlay').classList.toggle('hidden')" class="p-2 rounded-lg hover:bg-gray-800"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <span class="font-semibold text-brand-400">UX Audit</span>
+    <span class="text-xs text-gray-500">2026-03-20</span>
+  </header>
+  <aside id="sidebar" class="fixed left-0 top-0 bottom-0 w-64 bg-gray-950 border-r border-gray-800 z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col">
+    <div class="p-5 border-b border-gray-800"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-lg bg-brand-600 flex items-center justify-center font-bold text-white text-sm">AB</div><div><div class="font-semibold text-sm">AlgaBall</div><div class="text-xs text-gray-500">Overnight Results</div></div></div></div>
+    <nav class="flex-1 py-3 overflow-y-auto scrollbar-hide">
+      <a href="index.html" class="sidebar-link flex items-center gap-3 px-6 py-2.5 text-sm text-gray-400">Dashboard</a>
+      <a href="debates.html" class="sidebar-link flex items-center gap-3 px-6 py-2.5 text-sm text-gray-400">Boardroom Debates</a>
+      <a href="code-health.html" class="sidebar-link flex items-center gap-3 px-6 py-2.5 text-sm text-gray-400">Code Health</a>
+      <a href="ux-audit.html" class="sidebar-link active flex items-center gap-3 px-6 py-2.5 text-sm text-gray-300">UX Audit</a>
+      <a href="seo.html" class="sidebar-link flex items-center gap-3 px-6 py-2.5 text-sm text-gray-400">GEO-SEO</a>
+      <a href="competitive.html" class="sidebar-link flex items-center gap-3 px-6 py-2.5 text-sm text-gray-400">Market Intel</a>
+      <a href="legal.html" class="sidebar-link flex items-center gap-3 px-6 py-2.5 text-sm text-gray-400">Legal Review</a>
+      <a href="action-plan.html" class="sidebar-link flex items-center gap-3 px-6 py-2.5 text-sm text-gray-400">Action Plan</a>
+      <a href="commits.html" class="sidebar-link flex items-center gap-3 px-6 py-2.5 text-sm text-gray-400">Git Log</a>
+    </nav>
+  </aside>
+  <div id="overlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden" onclick="document.getElementById('sidebar').classList.add('-translate-x-full');this.classList.add('hidden')"></div>
+
+  <main class="lg:ml-64 pt-16 lg:pt-0 min-h-screen">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="mb-8">
+        <h1 class="text-3xl font-bold tracking-tight">UX Audit</h1>
+        <p class="text-gray-500 mt-1 text-sm">Automated overnight session against algaball.com -- 22 screens audited with 60+ screenshots</p>
+      </div>
+
+      <!-- Summary Stats -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
+        <div class="glass rounded-xl p-4 text-center">
+          <div class="text-2xl font-bold text-red-400 font-mono">3</div>
+          <div class="text-xs text-gray-500 mt-1">P0 Critical</div>
+        </div>
+        <div class="glass rounded-xl p-4 text-center">
+          <div class="text-2xl font-bold text-yellow-400 font-mono">10</div>
+          <div class="text-xs text-gray-500 mt-1">P1 High</div>
+        </div>
+        <div class="glass rounded-xl p-4 text-center">
+          <div class="text-2xl font-bold text-blue-400 font-mono">9</div>
+          <div class="text-xs text-gray-500 mt-1">P2 Medium</div>
+        </div>
+        <div class="glass rounded-xl p-4 text-center">
+          <div class="text-2xl font-bold text-gray-400 font-mono">8</div>
+          <div class="text-xs text-gray-500 mt-1">P3 Low</div>
+        </div>
+      </div>
+
+      <!-- P0 Issues -->
+      <div class="glass rounded-xl p-5 mb-6 border-l-4 border-red-500">
+        <h2 class="text-sm font-semibold text-red-400 uppercase tracking-wider mb-4">P0 -- Critical (Blocks usage or causes errors)</h2>
+        <div class="space-y-4">
+          <div class="p-4 rounded-lg bg-red-950/20 border border-red-900/30">
+            <div class="flex items-start gap-3">
+              <span class="text-red-400 font-bold font-mono text-sm flex-shrink-0">#1</span>
+              <div>
+                <div class="text-sm font-medium text-red-300">JS TypeError: Cannot read properties of undefined (reading 'stages')</div>
+                <div class="text-xs text-gray-500 mt-1">Crash in component lifecycle. Likely a game or onboarding component reading from undefined state.</div>
+                <div class="text-xs text-gray-600 mt-2">Screen: All pages (console)</div>
+              </div>
+            </div>
+          </div>
+          <div class="p-4 rounded-lg bg-red-950/20 border border-red-900/30">
+            <div class="flex items-start gap-3">
+              <span class="text-red-400 font-bold font-mono text-sm flex-shrink-0">#2</span>
+              <div>
+                <div class="text-sm font-medium text-red-300">Schema drift: column venues.field_pricing does not exist</div>
+                <div class="text-xs text-gray-500 mt-1">VenueReservation primary query fails, falls back to compat columns. Column exists in schema.sql but not in live DB.</div>
+                <div class="text-xs text-gray-600 mt-2">Screen: Venues (booking)</div>
+              </div>
+            </div>
+          </div>
+          <div class="p-4 rounded-lg bg-red-950/20 border border-red-900/30">
+            <div class="flex items-start gap-3">
+              <span class="text-red-400 font-bold font-mono text-sm flex-shrink-0">#3</span>
+              <div>
+                <div class="text-sm font-medium text-red-300">i18n keys missing at runtime</div>
+                <div class="text-xs text-gray-500 mt-1">auth.sheetSubtitle.default, home.guest.ctaText, nav.home, etc. -- Keys exist in locale JSON files but i18next can't resolve them. Likely namespace mismatch or chunked locale loading race.</div>
+                <div class="text-xs text-gray-600 mt-2">Screen: All pages (console)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- P1 Issues -->
+      <div class="glass rounded-xl p-5 mb-6 border-l-4 border-yellow-500">
+        <h2 class="text-sm font-semibold text-yellow-400 uppercase tracking-wider mb-4">P1 -- High (Major UX degradation)</h2>
+        <div class="space-y-3">
+          <div class="p-3 rounded-lg bg-gray-900/50">
+            <div class="text-sm font-medium">Game names not translated (EN/KY)</div>
+            <div class="text-xs text-gray-500 mt-1">"Обеденный футбол", "Утренний матч" stay in Russian regardless of language. Game title stored as Russian in DB.</div>
+          </div>
+          <div class="p-3 rounded-lg bg-gray-900/50">
+            <div class="text-sm font-medium">Banner hero text not translated</div>
+            <div class="text-xs text-gray-500 mt-1">"Играй. Кайфуй." / "Футбол объединяет" stays Russian in all locales.</div>
+          </div>
+          <div class="p-3 rounded-lg bg-gray-900/50">
+            <div class="text-sm font-medium">Date format MM/DD/YYYY on booking</div>
+            <div class="text-xs text-gray-500 mt-1">Native date input shows American format. Kyrgyz/Russian users expect DD.MM.YYYY.</div>
+          </div>
+          <div class="p-3 rounded-lg bg-gray-900/50">
+            <div class="text-sm font-medium">KY locale: Day abbreviations and date subtitle in Russian</div>
+            <div class="text-xs text-gray-500 mt-1">"Сб", "Вс", "Пн" and "ПЯТНИЦА, 20 МАРТА" stay Russian in Kyrgyz mode.</div>
+          </div>
+          <div class="p-3 rounded-lg bg-gray-900/50">
+            <div class="text-sm font-medium">No 404 page</div>
+            <div class="text-xs text-gray-500 mt-1">Navigating to /nonexistent-page silently shows the home page. No user feedback.</div>
+          </div>
+          <div class="p-3 rounded-lg bg-gray-900/50">
+            <div class="text-sm font-medium">CTA banner overlaps content</div>
+            <div class="text-xs text-gray-500 mt-1">Sticky "Готов к игре? Регистрация" bar covers bottom of last visible game card.</div>
+          </div>
+          <div class="p-3 rounded-lg bg-gray-900/50">
+            <div class="text-sm font-medium">PostHog misconfigured -- analytics dead</div>
+            <div class="text-xs text-gray-500 mt-1">"PostHog was initialized without a token" in console. No data being collected.</div>
+          </div>
+          <div class="p-3 rounded-lg bg-gray-900/50">
+            <div class="text-sm font-medium">Venue data in Latin script</div>
+            <div class="text-xs text-gray-500 mt-1">"Al farabi", "Toktogulova" shown in Latin even in RU/KY mode. "Futsal Court" in English for venue type badge.</div>
+          </div>
+          <div class="p-3 rounded-lg bg-gray-900/50">
+            <div class="text-sm font-medium">Team page completely blank for players</div>
+            <div class="text-xs text-gray-500 mt-1">No content, no empty state, no guidance. White screen with only bottom nav visible.</div>
+          </div>
+          <div class="p-3 rounded-lg bg-gray-900/50">
+            <div class="text-sm font-medium">Admin: "Игры сегодня (0)" but home shows 3 games</div>
+            <div class="text-xs text-gray-500 mt-1">Data inconsistency -- likely timezone mismatch in admin query.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Localization Summary -->
+      <div class="glass rounded-xl p-5 mb-6">
+        <h2 class="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-4">Localization Matrix</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead><tr class="text-left text-gray-500 text-xs uppercase tracking-wider border-b border-gray-800">
+              <th class="pb-3 pr-4">Aspect</th><th class="pb-3 pr-4 text-center">RU</th><th class="pb-3 pr-4 text-center">KY</th><th class="pb-3 text-center">EN</th>
+            </tr></thead>
+            <tbody class="divide-y divide-gray-800/50">
+              <tr><td class="py-2.5 pr-4 text-gray-400">UI strings (buttons, labels)</td><td class="py-2.5 pr-4 text-center"><span class="text-brand-400">Good</span></td><td class="py-2.5 pr-4 text-center"><span class="text-brand-400">Good</span></td><td class="py-2.5 text-center"><span class="text-brand-400">Good</span></td></tr>
+              <tr><td class="py-2.5 pr-4 text-gray-400">Game names</td><td class="py-2.5 pr-4 text-center"><span class="text-brand-400">OK</span></td><td class="py-2.5 pr-4 text-center"><span class="text-red-400">NOT translated</span></td><td class="py-2.5 text-center"><span class="text-red-400">NOT translated</span></td></tr>
+              <tr><td class="py-2.5 pr-4 text-gray-400">Venue names/addresses</td><td class="py-2.5 pr-4 text-center"><span class="text-red-400">Latin script</span></td><td class="py-2.5 pr-4 text-center"><span class="text-red-400">Latin script</span></td><td class="py-2.5 text-center"><span class="text-brand-400">OK</span></td></tr>
+              <tr><td class="py-2.5 pr-4 text-gray-400">Banner hero text</td><td class="py-2.5 pr-4 text-center"><span class="text-brand-400">OK</span></td><td class="py-2.5 pr-4 text-center"><span class="text-red-400">NOT translated</span></td><td class="py-2.5 text-center"><span class="text-red-400">NOT translated</span></td></tr>
+              <tr><td class="py-2.5 pr-4 text-gray-400">Day abbreviations</td><td class="py-2.5 pr-4 text-center"><span class="text-brand-400">OK</span></td><td class="py-2.5 pr-4 text-center"><span class="text-red-400">Russian shown</span></td><td class="py-2.5 text-center"><span class="text-brand-400">OK</span></td></tr>
+              <tr><td class="py-2.5 pr-4 text-gray-400">Date formatting</td><td class="py-2.5 pr-4 text-center"><span class="text-brand-400">OK</span></td><td class="py-2.5 pr-4 text-center"><span class="text-red-400">Russian shown</span></td><td class="py-2.5 text-center"><span class="text-brand-400">OK</span></td></tr>
+              <tr><td class="py-2.5 pr-4 text-gray-400">Venue types</td><td class="py-2.5 pr-4 text-center"><span class="text-red-400">English</span></td><td class="py-2.5 pr-4 text-center"><span class="text-red-400">English</span></td><td class="py-2.5 text-center"><span class="text-brand-400">OK</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="mt-3 text-xs text-gray-500">All 3 locales have ~3,465 translation strings, 0 [TODO] markers. Keys are complete but some don't resolve at runtime.</div>
+      </div>
+
+      <!-- What Works Well -->
+      <div class="glass rounded-xl p-5 mb-6">
+        <h2 class="text-sm font-semibold text-brand-400 uppercase tracking-wider mb-4">What Works Well</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-3 rounded-lg bg-brand-950/20 border border-brand-900/20 text-sm text-gray-400">Empty state on no-games day: clear illustration, helpful message, time preference buttons</div>
+          <div class="p-3 rounded-lg bg-brand-950/20 border border-brand-900/20 text-sm text-gray-400">Game card design: clean, scannable, shows all key info</div>
+          <div class="p-3 rounded-lg bg-brand-950/20 border border-brand-900/20 text-sm text-gray-400">Filter system with instant feedback</div>
+          <div class="p-3 rounded-lg bg-brand-950/20 border border-brand-900/20 text-sm text-gray-400">Auth sheet with context-specific subtitles</div>
+          <div class="p-3 rounded-lg bg-brand-950/20 border border-brand-900/20 text-sm text-gray-400">Login error handling: clear, localized, doesn't leak email existence</div>
+          <div class="p-3 rounded-lg bg-brand-950/20 border border-brand-900/20 text-sm text-gray-400">Booking flow: clean date/time/duration picker with clear pricing</div>
+          <div class="p-3 rounded-lg bg-brand-950/20 border border-brand-900/20 text-sm text-gray-400">Registration wizard: 3-step progress, referral code option</div>
+          <div class="p-3 rounded-lg bg-brand-950/20 border border-brand-900/20 text-sm text-gray-400">Date selector: 2-week picker with today highlighted</div>
+        </div>
+      </div>
+
+      <!-- Priority Recommendations -->
+      <div class="glass rounded-xl p-5 mb-8">
+        <h2 class="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-4">Top 10 Recommendations (Priority Order)</h2>
+        <div class="space-y-2">
+          <div class="flex items-center gap-3 p-2 rounded text-sm"><span class="w-6 h-6 rounded-full bg-red-500/20 text-red-400 flex items-center justify-center text-xs font-bold flex-shrink-0">1</span><span class="text-gray-300">Fix i18n runtime loading (P0) -- keys exist but don't resolve</span></div>
+          <div class="flex items-center gap-3 p-2 rounded text-sm"><span class="w-6 h-6 rounded-full bg-red-500/20 text-red-400 flex items-center justify-center text-xs font-bold flex-shrink-0">2</span><span class="text-gray-300">Apply field_pricing migration to prod (P0)</span></div>
+          <div class="flex items-center gap-3 p-2 rounded text-sm"><span class="w-6 h-6 rounded-full bg-red-500/20 text-red-400 flex items-center justify-center text-xs font-bold flex-shrink-0">3</span><span class="text-gray-300">Fix the 'stages' TypeError (P0)</span></div>
+          <div class="flex items-center gap-3 p-2 rounded text-sm"><span class="w-6 h-6 rounded-full bg-yellow-500/20 text-yellow-400 flex items-center justify-center text-xs font-bold flex-shrink-0">4</span><span class="text-gray-300">Add 404 page (P1)</span></div>
+          <div class="flex items-center gap-3 p-2 rounded text-sm"><span class="w-6 h-6 rounded-full bg-yellow-500/20 text-yellow-400 flex items-center justify-center text-xs font-bold flex-shrink-0">5</span><span class="text-gray-300">Translate game names and banner text (P1)</span></div>
+          <div class="flex items-center gap-3 p-2 rounded text-sm"><span class="w-6 h-6 rounded-full bg-yellow-500/20 text-yellow-400 flex items-center justify-center text-xs font-bold flex-shrink-0">6</span><span class="text-gray-300">Fix KY locale date/day formatting with Intl.DateTimeFormat (P1)</span></div>
+          <div class="flex items-center gap-3 p-2 rounded text-sm"><span class="w-6 h-6 rounded-full bg-yellow-500/20 text-yellow-400 flex items-center justify-center text-xs font-bold flex-shrink-0">7</span><span class="text-gray-300">Store venue names in Cyrillic (P1)</span></div>
+          <div class="flex items-center gap-3 p-2 rounded text-sm"><span class="w-6 h-6 rounded-full bg-yellow-500/20 text-yellow-400 flex items-center justify-center text-xs font-bold flex-shrink-0">8</span><span class="text-gray-300">Fix CTA banner overlap -- add bottom padding (P1)</span></div>
+          <div class="flex items-center gap-3 p-2 rounded text-sm"><span class="w-6 h-6 rounded-full bg-yellow-500/20 text-yellow-400 flex items-center justify-center text-xs font-bold flex-shrink-0">9</span><span class="text-gray-300">Fix PostHog token or remove (P1)</span></div>
+          <div class="flex items-center gap-3 p-2 rounded text-sm"><span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 flex items-center justify-center text-xs font-bold flex-shrink-0">10</span><span class="text-gray-300">Audit and fix accessibility: aria-labels, double back button, stale DOM (P2-P3)</span></div>
+        </div>
+      </div>
+
+      <footer class="text-center text-xs text-gray-700 pb-8">Source: ux-audit.md -- automated overnight session against algaball.com</footer>
+    </div>
+  </main>
+</body>
+</html>

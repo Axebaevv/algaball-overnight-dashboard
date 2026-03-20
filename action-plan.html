@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Action Plan - AlgaBall Overnight</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','sans-serif'],mono:['JetBrains Mono','monospace']},colors:{brand:{50:'#f0fdf4',100:'#dcfce7',200:'#bbf7d0',300:'#86efac',400:'#4ade80',500:'#22c55e',600:'#16a34a',700:'#15803d',800:'#166534',900:'#14532d'}}}}}</script>
+  <style>
+    body{font-family:'Inter',sans-serif;background:#030712;color:#f3f4f6}
+    .glass{background:rgba(17,24,39,0.7);backdrop-filter:blur(12px);border:1px solid rgba(55,65,81,0.5)}
+    .sidebar-link{transition:all 0.15s ease}.sidebar-link:hover{background:rgba(22,163,74,0.1)}
+    .sidebar-link.active{background:rgba(22,163,74,0.15);border-left:3px solid #16a34a}
+    .scrollbar-hide::-webkit-scrollbar{display:none}.scrollbar-hide{-ms-overflow-style:none;scrollbar-width:none}
+  </style>
+</head>
+<body class="min-h-screen">
+  <header class="lg:hidden fixed top-0 left-0 right-0 z-50 glass border-b border-gray-800 px-4 py-3 flex items-center justify-between">
+    <button onclick="document.getElementById('sidebar').classList.toggle('-translate-x-full');document.getElementById('overlay').classList.toggle('hidden')" class="p-2 rounded-lg hover:bg-gray-800"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <span class="font-semibold text-brand-400">Action Plan</span>
+    <span class="text-xs text-gray-500">2026-03-20</span>
+  </header>
+  <aside id="sidebar" class="fixed left-0 top-0 bottom-0 w-64 bg-gray-950 border-r border-gray-800 z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col">
+    <div class="p-5 border-b border-gray-800"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-lg bg-brand-600 flex items-center justify-center font-bold text-white text-sm">AB</div><div><div class="font-semibold text-sm">AlgaBall</div><div class="text-xs text-gray-500">Overnight Results</div></div></div></div>
+    <nav class="flex-1 py-3 overflow-y-auto scrollbar-hide">
+      <a href="index.html" class="sidebar-link flex items-center gap-3 px-6 py-2.5 text-sm text-gray-400">Dashboard</a>
+      <a href="debates.html" class="sidebar-link flex items-center gap-3 px-6 py-2.5 text-sm text-gray-400">Boardroom Debates</a>
+      <a href="code-health.html" class="sidebar-link flex items-center gap-3 px-6 py-2.5 text-sm text-gray-400">Code Health</a>
+      <a href="ux-audit.html" class="sidebar-link flex items-center gap-3 px-6 py-2.5 text-sm text-gray-400">UX Audit</a>
+      <a href="seo.html" class="sidebar-link flex items-center gap-3 px-6 py-2.5 text-sm text-gray-400">GEO-SEO</a>
+      <a href="competitive.html" class="sidebar-link flex items-center gap-3 px-6 py-2.5 text-sm text-gray-400">Market Intel</a>
+      <a href="legal.html" class="sidebar-link flex items-center gap-3 px-6 py-2.5 text-sm text-gray-400">Legal Review</a>
+      <a href="action-plan.html" class="sidebar-link active flex items-center gap-3 px-6 py-2.5 text-sm text-gray-300">Action Plan</a>
+      <a href="commits.html" class="sidebar-link flex items-center gap-3 px-6 py-2.5 text-sm text-gray-400">Git Log</a>
+    </nav>
+  </aside>
+  <div id="overlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden" onclick="document.getElementById('sidebar').classList.add('-translate-x-full');this.classList.add('hidden')"></div>
+
+  <main class="lg:ml-64 pt-16 lg:pt-0 min-h-screen">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="mb-8">
+        <h1 class="text-3xl font-bold tracking-tight">Action Plan</h1>
+        <p class="text-gray-500 mt-1 text-sm">Prioritized actions from boardroom debate, morning briefing, and all overnight reports</p>
+      </div>
+
+      <!-- Decisions Needed -->
+      <div class="glass rounded-xl p-5 mb-8 border-l-4 border-yellow-500">
+        <h2 class="text-sm font-semibold text-yellow-400 uppercase tracking-wider mb-4">Decisions Needed From Founder (Today)</h2>
+        <div class="space-y-4">
+          <div class="p-4 rounded-lg bg-yellow-950/20 border border-yellow-900/30">
+            <div class="text-sm font-medium text-yellow-300">1. Finik mode for launch</div>
+            <div class="text-xs text-gray-500 mt-1">Soft-launch with DEV_MODE (no real money) or wait for production credentials? This gates everything downstream.</div>
+          </div>
+          <div class="p-4 rounded-lg bg-yellow-950/20 border border-yellow-900/30">
+            <div class="text-sm font-medium text-yellow-300">2. Kyrgyz legal docs strategy</div>
+            <div class="text-xs text-gray-500 mt-1">Option A: Add 4 missing sections to bring to RU parity. Option B: Add "Russian version prevails" clause and ship as-is.</div>
+          </div>
+          <div class="p-4 rounded-lg bg-yellow-950/20 border border-yellow-900/30">
+            <div class="text-sm font-medium text-yellow-300">3. telegram_chat_id migration</div>
+            <div class="text-xs text-gray-500 mt-1">PII exposed to all authenticated users. Apply migration to DEV now, or defer until frontend changes?</div>
+          </div>
+          <div class="p-4 rounded-lg bg-yellow-950/20 border border-yellow-900/30">
+            <div class="text-sm font-medium text-yellow-300">4. Overnight branch merge strategy</div>
+            <div class="text-xs text-gray-500 mt-1">60 commits on overnight-grind-v1. Squash-merge (clean history) or full merge (granular history)?</div>
+          </div>
+          <div class="p-4 rounded-lg bg-yellow-950/20 border border-yellow-900/30">
+            <div class="text-sm font-medium text-yellow-300">5. Secret key rotation</div>
+            <div class="text-xs text-gray-500 mt-1">Service role keys may be in git history. Audit and rotate all Supabase, Sentry, and Finik keys?</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- This Week -->
+      <div class="glass rounded-xl p-5 mb-8 border-l-4 border-red-500">
+        <h2 class="text-sm font-semibold text-red-400 uppercase tracking-wider mb-4">This Week (Before Launch)</h2>
+
+        <h3 class="text-xs font-semibold text-gray-500 uppercase tracking-wider mt-4 mb-3">Security (Day 1-2)</h3>
+        <div class="space-y-2 mb-4">
+          <label class="flex items-start gap-3 text-sm text-gray-300 cursor-pointer"><input type="checkbox" class="mt-1 rounded border-gray-600 bg-gray-800 text-brand-500"> Audit git history for committed .env secrets</label>
+          <label class="flex items-start gap-3 text-sm text-gray-300 cursor-pointer"><input type="checkbox" class="mt-1 rounded border-gray-600 bg-gray-800 text-brand-500"> Rotate ALL Supabase service role keys if ever committed</label>
+          <label class="flex items-start gap-3 text-sm text-gray-300 cursor-pointer"><input type="checkbox" class="mt-1 rounded border-gray-600 bg-gray-800 text-brand-500"> Remove telegram_chat_id from authenticated GRANT on profiles</label>
+          <label class="flex items-start gap-3 text-sm text-gray-300 cursor-pointer"><input type="checkbox" class="mt-1 rounded border-gray-600 bg-gray-800 text-brand-500"> Configure FINIK_PUBLIC_KEY_B64 in beta edge function environment</label>
+        </div>
+
+        <h3 class="text-xs font-semibold text-gray-500 uppercase tracking-wider mt-4 mb-3">Bugs (Day 1-3)</h3>
+        <div class="space-y-2 mb-4">
+          <label class="flex items-start gap-3 text-sm text-gray-300 cursor-pointer"><input type="checkbox" checked disabled class="mt-1 rounded border-gray-600 bg-gray-800 text-brand-500"><span class="line-through text-gray-600"> Fix 5 broken Kyrgyz diacritics (done by healthcheck agent)</span></label>
+          <label class="flex items-start gap-3 text-sm text-gray-300 cursor-pointer"><input type="checkbox" class="mt-1 rounded border-gray-600 bg-gray-800 text-brand-500"> Fix KY mistranslation: checkInModal.title</label>
+          <label class="flex items-start gap-3 text-sm text-gray-300 cursor-pointer"><input type="checkbox" class="mt-1 rounded border-gray-600 bg-gray-800 text-brand-500"> Fix DaisyUI loading spinner in ManagerDashboard</label>
+          <label class="flex items-start gap-3 text-sm text-gray-300 cursor-pointer"><input type="checkbox" class="mt-1 rounded border-gray-600 bg-gray-800 text-brand-500"> Fix or remove dead "View Confirmation" TODO button</label>
+          <label class="flex items-start gap-3 text-sm text-gray-300 cursor-pointer"><input type="checkbox" class="mt-1 rounded border-gray-600 bg-gray-800 text-brand-500"> Make wide-range skill warning conditional (only when range > 6)</label>
+          <label class="flex items-start gap-3 text-sm text-gray-300 cursor-pointer"><input type="checkbox" checked disabled class="mt-1 rounded border-gray-600 bg-gray-800 text-brand-500"><span class="line-through text-gray-600"> Fix auth sheet default to Signup for join intent (done by QA agent)</span></label>
+        </div>
+
+        <h3 class="text-xs font-semibold text-gray-500 uppercase tracking-wider mt-4 mb-3">Performance (Day 2-3)</h3>
+        <div class="space-y-2 mb-4">
+          <label class="flex items-start gap-3 text-sm text-gray-300 cursor-pointer"><input type="checkbox" class="mt-1 rounded border-gray-600 bg-gray-800 text-brand-500"> Audit posthog-js usage -- remove if unused (-54 KB gzip)</label>
+          <label class="flex items-start gap-3 text-sm text-gray-300 cursor-pointer"><input type="checkbox" class="mt-1 rounded border-gray-600 bg-gray-800 text-brand-500"> Defer Sentry init to requestIdleCallback (-87 KB critical path)</label>
+        </div>
+
+        <h3 class="text-xs font-semibold text-gray-500 uppercase tracking-wider mt-4 mb-3">Data (Day 3-5)</h3>
+        <div class="space-y-2 mb-4">
+          <label class="flex items-start gap-3 text-sm text-gray-300 cursor-pointer"><input type="checkbox" class="mt-1 rounded border-gray-600 bg-gray-800 text-brand-500"> Apply field_pricing migration to DEV database</label>
+          <label class="flex items-start gap-3 text-sm text-gray-300 cursor-pointer"><input type="checkbox" class="mt-1 rounded border-gray-600 bg-gray-800 text-brand-500"> Seed 5 venues with real availability windows</label>
+          <label class="flex items-start gap-3 text-sm text-gray-300 cursor-pointer"><input type="checkbox" class="mt-1 rounded border-gray-600 bg-gray-800 text-brand-500"> Update schema.sql sync marker</label>
+        </div>
+
+        <h3 class="text-xs font-semibold text-gray-500 uppercase tracking-wider mt-4 mb-3">Operational (Day 3-7)</h3>
+        <div class="space-y-2">
+          <label class="flex items-start gap-3 text-sm text-gray-300 cursor-pointer"><input type="checkbox" class="mt-1 rounded border-gray-600 bg-gray-800 text-brand-500"> Recruit 5-8 founding managers (personal outreach)</label>
+          <label class="flex items-start gap-3 text-sm text-gray-300 cursor-pointer"><input type="checkbox" class="mt-1 rounded border-gray-600 bg-gray-800 text-brand-500"> Each manager creates 1-2 test games</label>
+          <label class="flex items-start gap-3 text-sm text-gray-300 cursor-pointer"><input type="checkbox" class="mt-1 rounded border-gray-600 bg-gray-800 text-brand-500"> Decide: DEV_MODE soft-launch or Finik production?</label>
+        </div>
+      </div>
+
+      <!-- This Month -->
+      <div class="glass rounded-xl p-5 mb-8 border-l-4 border-yellow-500">
+        <h2 class="text-sm font-semibold text-yellow-400 uppercase tracking-wider mb-4">This Month (Post-Launch)</h2>
+        <div class="space-y-2">
+          <label class="flex items-start gap-3 text-sm text-gray-300 cursor-pointer"><input type="checkbox" class="mt-1 rounded border-gray-600 bg-gray-800 text-brand-500"> Wire Telegram as notification delivery channel</label>
+          <label class="flex items-start gap-3 text-sm text-gray-300 cursor-pointer"><input type="checkbox" class="mt-1 rounded border-gray-600 bg-gray-800 text-brand-500"> Implement referral credit payout (200 KGS)</label>
+          <label class="flex items-start gap-3 text-sm text-gray-300 cursor-pointer"><input type="checkbox" class="mt-1 rounded border-gray-600 bg-gray-800 text-brand-500"> Build shareable game invite card (deep link + referral code)</label>
+          <label class="flex items-start gap-3 text-sm text-gray-300 cursor-pointer"><input type="checkbox" class="mt-1 rounded border-gray-600 bg-gray-800 text-brand-500"> Bring Kyrgyz legal docs to structural parity with Russian</label>
+          <label class="flex items-start gap-3 text-sm text-gray-300 cursor-pointer"><input type="checkbox" class="mt-1 rounded border-gray-600 bg-gray-800 text-brand-500"> Add governing language clause to all legal docs</label>
+          <label class="flex items-start gap-3 text-sm text-gray-300 cursor-pointer"><input type="checkbox" class="mt-1 rounded border-gray-600 bg-gray-800 text-brand-500"> Add missing DB indexes (payments.venue_reservation_id, refund_status)</label>
+          <label class="flex items-start gap-3 text-sm text-gray-300 cursor-pointer"><input type="checkbox" class="mt-1 rounded border-gray-600 bg-gray-800 text-brand-500"> Wire no-show tracking to discipline_points + player notification</label>
+          <label class="flex items-start gap-3 text-sm text-gray-300 cursor-pointer"><input type="checkbox" class="mt-1 rounded border-gray-600 bg-gray-800 text-brand-500"> Fix CTA banner overlap (bottom padding on scrollable content)</label>
+          <label class="flex items-start gap-3 text-sm text-gray-300 cursor-pointer"><input type="checkbox" class="mt-1 rounded border-gray-600 bg-gray-800 text-brand-500"> Add 404 page</label>
+          <label class="flex items-start gap-3 text-sm text-gray-300 cursor-pointer"><input type="checkbox" class="mt-1 rounded border-gray-600 bg-gray-800 text-brand-500"> Fix PostHog token or remove entirely</label>
+        </div>
+      </div>
+
+      <!-- This Quarter -->
+      <div class="glass rounded-xl p-5 mb-8 border-l-4 border-blue-500">
+        <h2 class="text-sm font-semibold text-blue-400 uppercase tracking-wider mb-4">This Quarter</h2>
+        <div class="space-y-2">
+          <label class="flex items-start gap-3 text-sm text-gray-300 cursor-pointer"><input type="checkbox" class="mt-1 rounded border-gray-600 bg-gray-800 text-brand-500"> Automated test coverage for payment flow</label>
+          <label class="flex items-start gap-3 text-sm text-gray-300 cursor-pointer"><input type="checkbox" class="mt-1 rounded border-gray-600 bg-gray-800 text-brand-500"> Add PWA service worker for shell caching</label>
+          <label class="flex items-start gap-3 text-sm text-gray-300 cursor-pointer"><input type="checkbox" class="mt-1 rounded border-gray-600 bg-gray-800 text-brand-500"> Migrate 23 useApp() consumers to domain-specific hooks</label>
+          <label class="flex items-start gap-3 text-sm text-gray-300 cursor-pointer"><input type="checkbox" class="mt-1 rounded border-gray-600 bg-gray-800 text-brand-500"> Decompose 5 files over 800 LOC</label>
+          <label class="flex items-start gap-3 text-sm text-gray-300 cursor-pointer"><input type="checkbox" class="mt-1 rounded border-gray-600 bg-gray-800 text-brand-500"> Replace 3 inline bottom-sheet implementations with BottomSheet</label>
+          <label class="flex items-start gap-3 text-sm text-gray-300 cursor-pointer"><input type="checkbox" class="mt-1 rounded border-gray-600 bg-gray-800 text-brand-500"> Research SMS OTP providers for Bishkek</label>
+          <label class="flex items-start gap-3 text-sm text-gray-300 cursor-pointer"><input type="checkbox" class="mt-1 rounded border-gray-600 bg-gray-800 text-brand-500"> Evaluate Framer Motion replacement with CSS animations</label>
+          <label class="flex items-start gap-3 text-sm text-gray-300 cursor-pointer"><input type="checkbox" class="mt-1 rounded border-gray-600 bg-gray-800 text-brand-500"> Verify site in Yandex Webmaster + submit sitemap</label>
+          <label class="flex items-start gap-3 text-sm text-gray-300 cursor-pointer"><input type="checkbox" class="mt-1 rounded border-gray-600 bg-gray-800 text-brand-500"> Create Google Business Profile for AlgaBall</label>
+          <label class="flex items-start gap-3 text-sm text-gray-300 cursor-pointer"><input type="checkbox" class="mt-1 rounded border-gray-600 bg-gray-800 text-brand-500"> Create/claim 2GIS business listing</label>
+        </div>
+      </div>
+
+      <!-- First Action Today -->
+      <div class="glass rounded-xl p-6 mb-8 border border-brand-700/40 text-center">
+        <div class="text-xs text-brand-500 uppercase tracking-widest mb-2 font-semibold">Recommended First Action Today</div>
+        <div class="text-lg font-bold text-gray-100">Read the boardroom debate (5 min), then decide on Finik launch mode.</div>
+        <div class="text-sm text-gray-500 mt-2">Everything else flows from that decision. After: merge the overnight branch, apply telegram migration to DEV, start manager recruitment.</div>
+      </div>
+
+      <footer class="text-center text-xs text-gray-700 pb-8">Source: MORNING-BRIEFING.md, boardroom-debate.md, adversarial-review.md, morning-healthcheck.md</footer>
+    </div>
+  </main>
+</body>
+</html>
